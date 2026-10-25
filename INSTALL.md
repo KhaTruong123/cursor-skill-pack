@@ -1,0 +1,67 @@
+# Install on the work laptop (Cursor)
+
+Cursor loads skills from a `skills` folder in your home directory, and it also looks inside subfolders. So you can put
+this whole repo, or only the role folders you want, under that folder.
+
+| System | Skill folder |
+| --- | --- |
+| macOS / Linux | `~/.cursor/skills/` |
+| Windows | `%USERPROFILE%\.cursor\skills\` (for example `C:\Users\<you>\.cursor\skills\`) |
+
+Create the folder if it does not exist yet.
+
+Before you start: this repo is private. Check with IT that you may download it on the work laptop, and check the
+AgentKit terms (see `LICENSE-NOTICE.md`).
+
+## Option A: git clone (easy to update)
+
+You need git on the laptop and a sign-in to GitHub (Git asks you to sign in through the browser the first time).
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.cursor/skills
+git clone https://github.com/KhaTruong123/cursor-skill-pack.git ~/.cursor/skills/cursor-skill-pack
+```
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.cursor\skills" | Out-Null
+git clone https://github.com/KhaTruong123/cursor-skill-pack.git "$env:USERPROFILE\.cursor\skills\cursor-skill-pack"
+```
+
+To update later, run `git pull` inside that folder, then restart Cursor.
+
+## Option B: ZIP download (no git needed)
+
+1. Sign in to github.com in the browser.
+2. Open `https://github.com/KhaTruong123/cursor-skill-pack`, click **Code**, then **Download ZIP**.
+3. Unzip it.
+4. Copy the role folders you want (`ba`, `po-pm`, `design`, `solution-design`, `common`) into the skill folder from
+   the table above. Example result on Windows: `C:\Users\<you>\.cursor\skills\ba\ak-scenario\SKILL.md`.
+
+To update later, download the ZIP again and replace the folders.
+
+## Check that it works
+
+1. Quit Cursor fully and open it again.
+2. Open **Cursor Settings**, then **Rules** (skills are listed there, under Skills).
+3. You should see names such as `ak-scenario`, `ak-plan` and `ak-mermaidjs-v11`.
+4. In chat, try: "Use the ak-scenario skill to list edge cases for a refund request form."
+
+If no skill shows up:
+
+- Check the path. Each skill must end up as `<skill folder>/.../<skill-name>/SKILL.md`.
+- Check that the folder name and the `name:` line at the top of `SKILL.md` are the same.
+- Some Cursor versions only show skills in Agent mode. Switch the chat to Agent.
+
+## Use in one project only (optional)
+
+Instead of the home folder, you can copy skills into a project at `<project>/.cursor/skills/`. They then load only in
+that project.
+
+## What is not included
+
+No scripts. Every step in these skills is something the Cursor assistant does by reading and writing text files, so
+nothing needs Python, Node or admin rights.
