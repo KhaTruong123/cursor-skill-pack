@@ -56,3 +56,4 @@ standard library (see `INSTALL.md`). Install steps are in `INSTALL.md`. Authors 
 | --- | --- |
 | `ak-slides` | Build HTML slide decks with charts and clear copy. |
 | `ak-handoff` | Write a handoff note so a new chat can continue the work safely. |
+| `ak-help` | Browse the installed skills and say which one fits a task. |

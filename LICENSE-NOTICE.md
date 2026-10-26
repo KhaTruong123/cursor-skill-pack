@@ -58,6 +58,7 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 | `solution-design/ak-fable-thinking` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `common/ak-slides` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `common/ak-handoff` | David Ondrej (upstream), adapted by AgentKit | MIT for the upstream text (see LICENSE file); AgentKit changes are personal use by the licence holder | MIT | Upstream: handoff, pinned at ce70eda |
+| `common/ak-help` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 
 ## Before you copy this pack to another machine
 
