@@ -83,3 +83,20 @@ Always run the script with `-I`, which makes Python ignore installed packages an
 ```
 
 Open `test.svg` in Safari to see the result. In Cursor, keep auto-run of terminal commands off, so you approve each run.
+
+## Reply style: Kelvin Plain (optional)
+
+`cursor-rules/kelvin-plain.md` holds the plain-words reply style. Cursor has no output style setting, so use it as a
+User Rule. A User Rule applies to every chat in every project.
+
+1. Open **Cursor Settings**, then **Rules**.
+2. Under **User Rules**, paste the whole content of `cursor-rules/kelvin-plain.md`.
+3. Open a new chat and check that the replies follow it.
+
+To copy the file content on macOS:
+
+```bash
+pbcopy < ~/.cursor/skills/cursor-skill-pack/cursor-rules/kelvin-plain.md
+```
+
+When the file changes after a `git pull`, paste it again. Cursor does not reload User Rules from a file.

@@ -11,6 +11,7 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
   `ak-research-prompt`, `ak-handoff` (David Ondrej) and `ak-tech-graph` (fireworks-tech-graph contributors). The
   AgentKit changes on top of them ship in the paid kit, so treat those changes as personal use as well.
 - `pm-brainstorm` is a personal skill by KhaTruong123, adapted from the ClaudeKit Engineer brainstorm skill (MIT).
+- `cursor-rules/kelvin-plain.md` is a personal reply-style rule by KhaTruong123. It is not a skill.
 
 ## Changes made for this pack
 
@@ -45,6 +46,7 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 | `po-pm/ak-launch-strategy` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `po-pm/ak-ab-test-setup` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `po-pm/ak-competitor` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
+| `po-pm/ak-goal-warmup` | AgentKit | Proprietary, personal use by the licence holder | MIT in frontmatter, no LICENSE file | https://agentkit.best |
 | `design/ak-ui-ux-pro-max` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `design/ak-design-system` | AgentKit | Proprietary, personal use by the licence holder | MIT in frontmatter, no LICENSE file | https://agentkit.best |
 | `design/ak-onboarding-cro` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |

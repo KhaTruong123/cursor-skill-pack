@@ -29,6 +29,7 @@ standard library (see `INSTALL.md`). Install steps are in `INSTALL.md`. Authors 
 | `ak-launch-strategy` | Plan a product or feature launch. |
 | `ak-ab-test-setup` | Design an A/B test: hypothesis, metrics, sample size, stop rules. |
 | `ak-competitor` | Do competitor analysis, comparison pages and battlecards. |
+| `ak-goal-warmup` | Lock the outcome of a big piece of work, plan it and list blockers before anyone starts. |
 
 ## design/ (Designer)
 
