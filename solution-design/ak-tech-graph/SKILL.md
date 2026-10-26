@@ -43,10 +43,40 @@ and colors using the chosen style reference.
 
 1. Recover the diagram's entities, edges and claims from source evidence or the user's description; mark uncertain relationships.
 2. Preserve a supplied style/brand or select the default Flat Icon style. Load the matching style and diagram-type layout reference.
-3. Write the SVG by hand, starting from the matching `templates/*.svg` when one fits. Preserve semantic arrow meaning, readable labels, shape boundaries and self-contained SVG assets.
+3. Write the SVG by hand, starting from the matching `templates/*.svg` when one fits, or use the generator script below for box-and-arrow diagrams. Preserve semantic arrow meaning, readable labels, shape boundaries and self-contained SVG assets.
 4. Read the file back and run the validation checklist in `references/drawing-recipes.md` and `references/svg-layout-best-practices.md`: well-formed XML, no collisions, text fits, arrows end on shape edges.
 5. You cannot render the SVG yourself. Ask the user to open it in a browser and share a screenshot when visual quality matters, then repair what it shows. Otherwise state that visual quality remains unverified.
 6. Return the SVG path with actual validation status.
+
+## Generator script (optional)
+
+`scripts/generate-from-template.py` builds an SVG from a JSON description of nodes,
+arrows, containers and a style number (1 to 7). It uses only the Python standard library:
+no packages, no network, no other programs. It reads the matching `templates/*.svg` and
+writes one file, the output path you give it.
+
+- Template types: `architecture`, `data-flow`, `flowchart`, `sequence`, `timeline`,
+  `mind-map`, `agent`, `memory`, `use-case`, `state-machine`, `er-diagram`.
+- JSON shape: copy one of the examples in `fixtures/*.json` and change the content.
+- Always run it with `/usr/local/bin/python3 -I` (Python 3.10 or newer). `-I` makes Python
+  ignore installed packages and files in the current folder. Do not use `/usr/bin/python3`.
+- Show the user the exact command and wait for approval before you run it. Never run it
+  with input taken from an outside file the user has not checked.
+
+In the commands below, replace `<skill-dir>` with the full path of the folder that holds
+this `SKILL.md` (for example `~/.cursor/skills/cursor-skill-pack/solution-design/ak-tech-graph`).
+Commands run from the user's project folder, so a relative `scripts/...` path will not work.
+
+```bash
+/usr/local/bin/python3 -I <skill-dir>/scripts/generate-from-template.py flowchart ./refund-flow.svg '{"title":"Refund request","style":4,"nodes":[{"id":"a","label":"Merchant submits refund","x":80,"y":120,"width":200,"height":60},{"id":"b","label":"Portal checks limit","x":360,"y":120,"width":200,"height":60}],"arrows":[{"source":"a","target":"b","label":"submit"}]}'
+```
+
+For a long JSON, write it to a file and pass it on standard input:
+`/usr/local/bin/python3 -I <skill-dir>/scripts/generate-from-template.py architecture ./out.svg < ./diagram.json`.
+
+Check that the result is well-formed XML:
+`/usr/local/bin/python3 -I -c "import sys, xml.etree.ElementTree as E; E.parse(sys.argv[1]); print('valid')" ./out.svg`.
+Then do step 4 and 5 of the workflow as usual.
 
 ## Diagram Types & Layout Rules
 

@@ -63,5 +63,23 @@ that project.
 
 ## What is not included
 
-No scripts. Every step in these skills is something the Cursor assistant does by reading and writing text files, so
-nothing needs Python, Node or admin rights.
+No scripts, with one optional exception. Every step in these skills is something the Cursor assistant does by reading
+and writing text files, so nothing needs Python, Node or admin rights.
+
+The exception is `solution-design/ak-tech-graph/scripts/generate-from-template.py`. It draws an SVG diagram from a
+JSON description. It uses only the Python standard library: no `pip install`, no network, no other programs. You
+can skip it, and the skill still works by writing the SVG by hand.
+
+To use it on macOS, check that you have Python 3.10 or newer at `/usr/local/bin/python3`:
+
+```bash
+/usr/local/bin/python3 --version
+```
+
+Always run the script with `-I`, which makes Python ignore installed packages and files in the current folder:
+
+```bash
+/usr/local/bin/python3 -I ~/.cursor/skills/cursor-skill-pack/solution-design/ak-tech-graph/scripts/generate-from-template.py flowchart ./test.svg '{"title":"Test","nodes":[{"id":"a","label":"Start","x":80,"y":120,"width":160,"height":60}]}'
+```
+
+Open `test.svg` in Safari to see the result. In Cursor, keep auto-run of terminal commands off, so you approve each run.

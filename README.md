@@ -1,7 +1,8 @@
 # Cursor skill pack
 
 Private, personal skill pack for Business Analyst, Product Owner, Project Manager, Designer and Solution Design work
-in Cursor. Text only: no scripts. Install steps are in `INSTALL.md`. Authors and licenses are in `LICENSE-NOTICE.md`.
+in Cursor. Text only, with one exception: `ak-tech-graph` keeps one optional Python script that uses only the
+standard library (see `INSTALL.md`). Install steps are in `INSTALL.md`. Authors and licenses are in `LICENSE-NOTICE.md`.
 
 ## ba/ (Business Analyst)
 
@@ -44,7 +45,7 @@ in Cursor. Text only: no scripts. Install steps are in `INSTALL.md`. Authors and
 | --- | --- |
 | `ak-mermaidjs-v11` | Write Mermaid v11 diagrams: flowchart, sequence, class, ER, state, Gantt, journey. |
 | `ak-excalidraw` | Write `.excalidraw` files for architecture and flow sketches. |
-| `ak-tech-graph` | Write publication-quality SVG technical diagrams by hand from the templates. |
+| `ak-tech-graph` | Write publication-quality SVG technical diagrams from the templates, by hand or with the optional generator script. |
 | `ak-problem-solving` | Use structured techniques when stuck on a hard problem. |
 | `ak-fable-thinking` | Use a careful reasoning protocol when being right matters more than speed. |
 

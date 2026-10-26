@@ -16,6 +16,9 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 
 - All runnable scripts were removed (`.py`, `.js`, `.cjs`, `.mjs`, `.ts`, `.sh`, `.ps1`), plus test fixtures and
   tool config. Only Markdown, CSV, SVG, JSON, CSS and LICENSE files remain.
+- One exception: `solution-design/ak-tech-graph/scripts/generate-from-template.py` and its example inputs in
+  `fixtures/` were added back unchanged from upstream fireworks-tech-graph (MIT). The script uses only the Python
+  standard library, makes no network calls and starts no other programs.
 - Steps that needed Claude Code only tools (question dialogs, subagents, the `ak` CLI, `~/.claude` paths) were
   rewritten for Cursor chat, or removed.
 - The `name` field of each skill now matches its folder name (for example `ak:plan` became `ak-plan`), because Cursor
