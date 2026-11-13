@@ -147,6 +147,35 @@ Always run the script with `-I`, which makes Python ignore installed packages an
 
 Open `test.svg` in Safari to see the result. In Cursor, keep auto-run of terminal commands off, so you approve each run.
 
+## Let Cursor pick the skill (skill router rule)
+
+`cursor-rules/skill-router.md` tells Cursor to read each request, pick one skill from this pack, open its `SKILL.md`
+and follow it. It lists all skills with their file paths. Ordinary chat uses no skill. Without the rule, Cursor
+still picks skills by their descriptions, but less reliably.
+
+For every project (recommended):
+
+1. Open **Cursor Settings**, then **Rules**.
+2. Under **User Rules**, paste the whole content of `cursor-rules/skill-router.md`.
+3. Open a new chat and try: "Write BVT scenarios for a merchant sign-up form." The reply should say it uses
+   `ak-scenario`.
+
+To copy the file content on macOS:
+
+```bash
+pbcopy < ~/.cursor/skills/cursor-skill-pack/cursor-rules/skill-router.md
+```
+
+For one project only: copy `cursor-rules/skill-router.mdc` into `<project>/.cursor/rules/`. It has
+`alwaysApply: true`, so it loads in every chat of that project. Cursor reads only `.mdc` files in that folder.
+
+```bash
+mkdir -p .cursor/rules && cp ~/.cursor/skills/cursor-skill-pack/cursor-rules/skill-router.mdc .cursor/rules/
+```
+
+The paths in the rule start at the pack root, so the rule works both when you cloned the repo and when you copied the
+role folders. When you add or remove a skill, update the table in both files.
+
 ## Reply style: Kelvin Plain (optional)
 
 `cursor-rules/kelvin-plain.md` holds the plain-words reply style. Cursor has no output style setting, so use it as a

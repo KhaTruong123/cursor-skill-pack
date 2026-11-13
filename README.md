@@ -9,6 +9,8 @@ Authors and licenses are in `LICENSE-NOTICE.md`.
 Skills sit in role folders (`ba/`, `po-pm/`, `design/`, `solution-design/`, `common/`). The tables below group them by
 the BA and PO task they help with. The Folder column says where each one lives.
 
+To have Cursor pick the right skill by itself, turn on the rule `cursor-rules/skill-router.md` (steps in `INSTALL.md`).
+
 ## Requirements, user stories and acceptance criteria
 
 | Skill | Folder | Use it when |
