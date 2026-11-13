@@ -47,6 +47,7 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 | `ba/ak-research` | AgentKit | Proprietary, personal use by the licence holder | MIT in frontmatter, no LICENSE file | https://agentkit.best |
 | `ba/ak-research-prompt` | David Ondrej (upstream), adapted by AgentKit | MIT for the upstream text (see LICENSE file); AgentKit changes are personal use by the licence holder | MIT | Upstream: research-prompt, pinned at ce70eda |
 | `ba/ak-bro` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
+| `ba/ak-ask` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `po-pm/ak-brainstorm` | AgentKit | Proprietary, personal use by the licence holder | MIT in frontmatter, no LICENSE file | https://agentkit.best |
 | `po-pm/ak-plan` | AgentKit | Proprietary, personal use by the licence holder | MIT in frontmatter, no LICENSE file | https://agentkit.best |
 | `po-pm/ak-sowat` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
@@ -58,10 +59,13 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 | `po-pm/ak-ab-test-setup` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `po-pm/ak-competitor` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `po-pm/ak-goal-warmup` | AgentKit | Proprietary, personal use by the licence holder | MIT in frontmatter, no LICENSE file | https://agentkit.best |
+| `po-pm/ak-marketing-research` | AgentKit | Proprietary, personal use by the licence holder | Proprietary in frontmatter | https://agentkit.best |
+| `po-pm/ak-project-management` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `design/ak-ui-ux-pro-max` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `design/ak-design-system` | AgentKit | Proprietary, personal use by the licence holder | MIT in frontmatter, no LICENSE file | https://agentkit.best |
 | `design/ak-onboarding-cro` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `design/html-page-style` | KhaTruong123 | MIT | MIT | Personal skill |
+| `design/ak-form-cro` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `design/html-toc-nav` | KhaTruong123 | MIT | MIT | Personal skill |
 | `design/excalidraw-diagram` | KhaTruong123; embedded font by Patrick Wagesreiter | MIT for the skill, scripts and renderer; SIL OFL 1.1 for the Patrick Hand font | MIT; font OFL 1.1 | Personal skill; font from https://fonts.google.com/specimen/Patrick+Hand |
 | `design/ak-frontend-design` | AgentKit | Proprietary, personal use by the licence holder | frontmatter points to a LICENSE.txt that does not ship | https://agentkit.best |
@@ -73,6 +77,7 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 | `common/ak-slides` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `common/ak-handoff` | David Ondrej (upstream), adapted by AgentKit | MIT for the upstream text (see LICENSE file); AgentKit changes are personal use by the licence holder | MIT | Upstream: handoff, pinned at ce70eda |
 | `common/ak-help` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
+| `common/ak-sumup` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 
 ## Before you copy this pack to another machine
 

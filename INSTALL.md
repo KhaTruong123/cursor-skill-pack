@@ -56,6 +56,8 @@ To update later, download the ZIP again and replace the folders.
 2. Open **Cursor Settings**, then **Rules** (skills are listed there, under Skills).
 3. You should see names such as `ak-scenario`, `ak-plan` and `ak-mermaidjs-v11`.
 4. In chat, try: "Use the ak-scenario skill to list edge cases for a refund request form."
+5. More tries for BA and PO work: "Use ak-form-cro to review the fields of a merchant application form", "Use ak-sumup to
+   recap what changed in this feature for stakeholders", "Use ak-ask: should refund approval be sync or async?"
 
 If no skill shows up:
 
@@ -86,6 +88,9 @@ Optional fallback for older Cursor versions without skills: paste `cursor-rules/
 points the assistant at the three skill files.
 
 ## What is not included
+
+The BA and PO skills added on 13/11/2026 (`ak-ask`, `ak-marketing-research`, `ak-project-management`, `ak-form-cro`,
+`ak-sumup`) are text only. They need nothing installed.
 
 No scripts, with one optional exception. Every step in these skills is something the Cursor assistant does by reading
 and writing text files, so nothing needs Python, Node or admin rights.
