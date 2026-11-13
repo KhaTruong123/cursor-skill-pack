@@ -18,7 +18,10 @@ Draw when a reader would otherwise rebuild a mechanism from prose: something mov
 ## Steps
 
 1. **Plan on paper first.** List the boxes (max about 8), the arrows and what each arrow carries. Pick the layout: left to right for a flow, top to bottom for layers or steps, two rows when it would be wider than 760px.
-2. **Write `name.excalidraw`** next to the page, following `references/excalidraw-format.md`. Keep the whole drawing at most about 760px wide so text is not shrunk in the page.
+2. **Write `name.excalidraw`** next to the page. Keep the whole drawing at most about 760px wide so text is not shrunk in the page. Two ways:
+   - With Python (`python3 --version` works): write a short spec (boxes, arrows, notes, see `assets/example-spec.json`), then run `python3 -I <this skill folder>/scripts/excalidraw-tool.py new spec.json name.excalidraw`. It computes arrow end points, bindings and label sizes, and warns when an arrow is too short for its label. Delete the spec afterwards unless the user wants it.
+   - Without Python: write the JSON yourself, following `references/excalidraw-format.md`.
+   Either way, check it: `python3 -I <this skill folder>/scripts/excalidraw-tool.py check name.excalidraw` (without Python, go through the self-check list at the end of the reference file).
 3. **Put it in the page** where the figure belongs:
    ```html
    <figure class="xd" aria-label="One sentence saying what the figure shows">
@@ -31,7 +34,8 @@ Draw when a reader would otherwise rebuild a mechanism from prose: something mov
    - With Python (`python3 --version` works): `python3 -I <this skill folder>/scripts/sync-excalidraw-into-html.py page.html`. It fills every `xd-scene` from its `data-src` file, adds or refreshes the kit block before `</body>`, and prints problems (bad JSON, duplicate ids, text pointing to a missing container).
    - Without Python: paste the JSON of the file, minified, between the `<script ...>` and `</script>` tags (replace every `</` inside it with `<\/`). Then copy the full content of `assets/excalidraw-embed-snippet.html` unchanged and paste it right before `</body>`, once per page. If a `<!-- xd-kit:start -->` block exists, replace it instead of adding a second one.
 5. **Check.** Open the page in a browser. Boxes, arrows and labels must not overlap, no text may stick out of its box, and the link "Tải name.excalidraw để sửa trong Excalidraw" appears under the figure. Fix coordinates in the `.excalidraw` file, then repeat step 4.
-6. **Tell the user** they can edit it: excalidraw.com, menu, Open, pick the file. After they save it back ("Save to disk", overwrite), repeat step 4 when they ask to sync.
+6. **SVG file, only when the user asks** for an image to paste into slides, Confluence or a document: `python3 -I <this skill folder>/scripts/excalidraw-tool.py svg name.excalidraw name.svg`. The SVG embeds the font and opens offline. Without Python, tell the user to open the page and use the browser, or Excalidraw's own Export image.
+7. **Tell the user** they can edit it: excalidraw.com, menu, Open, pick the file. After they save it back ("Save to disk", overwrite), repeat step 4 when they ask to sync.
 
 ## Drawing rules
 

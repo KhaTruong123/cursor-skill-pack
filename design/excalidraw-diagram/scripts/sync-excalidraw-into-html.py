@@ -6,10 +6,11 @@ in the page, the JSON inside is replaced with the current content of that file
 (path relative to the page). The kit block between <!-- xd-kit:start --> and
 <!-- xd-kit:end --> is added before </body>, or refreshed. Safe to run again.
 
-It also checks each scene: valid JSON, unique ids, text containers that exist.
+It also checks each scene with excalidraw-tool.py check (same folder).
 
 Usage: python3 sync-excalidraw-into-html.py page.html [more.html ...]
 """
+import importlib.util
 import json
 import re
 import sys
@@ -20,22 +21,14 @@ KIT_BLOCK = re.compile(r"<!-- xd-kit:start -->.*?<!-- xd-kit:end -->\n?", re.S)
 SCENE = re.compile(r'(<script[^>]*class="xd-scene"[^>]*data-src="([^"]+)"[^>]*>)(.*?)(</script>)', re.S)
 
 
-def check_scene(scene, name):
-    problems = []
-    elements = [e for e in scene.get("elements", []) if not e.get("isDeleted")]
-    seen = set()
-    for e in elements:
-        if e.get("id") in seen:
-            problems.append(f"{name}: id bi lap lai '{e.get('id')}'")
-        seen.add(e.get("id"))
-        for key in ("x", "y"):
-            if not isinstance(e.get(key), (int, float)):
-                problems.append(f"{name}: phan tu '{e.get('id')}' thieu {key}")
-    for e in elements:
-        cid = e.get("containerId")
-        if e.get("type") == "text" and cid and cid not in seen:
-            problems.append(f"{name}: text '{e.get('id')}' tro toi containerId '{cid}' khong co")
-    return problems
+def _load_tool():
+    spec = importlib.util.spec_from_file_location("excalidraw_tool", Path(__file__).resolve().parent / "excalidraw-tool.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+check_scene = _load_tool().check
 
 
 def sync(page: Path):

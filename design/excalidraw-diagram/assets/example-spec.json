@@ -1,0 +1,15 @@
+{
+ "nodes": [
+  {"id": "staff", "label": "Nhân viên\ngửi đơn", "x": 0, "y": 0, "shape": "ellipse", "w": 170},
+  {"id": "lead", "label": "Trưởng nhóm\nduyệt", "x": 300, "y": 0, "color": "blue", "w": 190},
+  {"id": "hr", "label": "Nhân sự\nghi nhận", "x": 620, "y": 0, "color": "green", "w": 190},
+  {"id": "back", "label": "Trả lại\nđể sửa", "x": 300, "y": 230, "color": "red", "w": 190}
+ ],
+ "edges": [
+  {"from": "staff", "to": "lead", "label": "đơn"},
+  {"from": "lead", "to": "hr", "label": "đồng ý"},
+  {"from": "lead", "to": "back", "label": "từ chối"},
+  {"from": "back", "to": "staff", "dashed": true}
+ ],
+ "notes": [{"text": "Mỗi bước có hạn 2 ngày", "x": 620, "y": 250}]
+}

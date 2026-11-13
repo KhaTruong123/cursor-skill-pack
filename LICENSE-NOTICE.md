@@ -24,6 +24,10 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 
 - All runnable scripts were removed (`.py`, `.js`, `.cjs`, `.mjs`, `.ts`, `.sh`, `.ps1`), plus test fixtures and
   tool config. Only Markdown, CSV, SVG, JSON, CSS and LICENSE files remain.
+- The three personal HTML page skills add their own optional scripts, written for this pack:
+  `design/html-toc-nav/scripts/inject-toc-nav-into-html.py`, `design/excalidraw-diagram/scripts/excalidraw-tool.py`
+  and `design/excalidraw-diagram/scripts/sync-excalidraw-into-html.py`. Standard library only, no network, no other
+  programs. MIT, like the skills.
 - One exception: `solution-design/ak-tech-graph/scripts/generate-from-template.py` and its example inputs in
   `fixtures/` were added back unchanged from upstream fireworks-tech-graph (MIT). The script uses only the Python
   standard library, makes no network calls and starts no other programs.

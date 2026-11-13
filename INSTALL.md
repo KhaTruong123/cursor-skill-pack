@@ -97,10 +97,32 @@ can skip it, and the skill still works by writing the SVG by hand.
 Two more optional scripts, same rules (standard library only, no network, no other programs, run with `-I`):
 
 - `design/html-toc-nav/scripts/inject-toc-nav-into-html.py` adds or refreshes the table of contents in HTML files.
-- `design/excalidraw-diagram/scripts/sync-excalidraw-into-html.py` copies each `.excalidraw` file into its page and
-  checks the file for broken references.
+- `design/excalidraw-diagram/scripts/excalidraw-tool.py` has three commands:
+  - `new spec.json out.excalidraw` builds a full `.excalidraw` file from a short list of boxes, arrows and notes
+    (example: `design/excalidraw-diagram/assets/example-spec.json`). It places arrow ends on the box edges, binds
+    arrows to boxes so they follow when you drag a box in Excalidraw, and warns when a label is too long for its arrow.
+  - `check file.excalidraw` reports broken files: bad JSON, duplicate ids, labels or arrows that point to nothing.
+  - `svg file.excalidraw out.svg` exports a hand-drawn style SVG with the font embedded, for slides or documents.
+- `design/excalidraw-diagram/scripts/sync-excalidraw-into-html.py` copies each `.excalidraw` file into its page,
+  adds the drawing snippet, and runs the same check.
 
-Without Python, both skills tell the assistant to paste the snippet from `assets/` into the page instead.
+They need only Python 3.8 or newer. Nothing is required: no Playwright, no browser engine, no `pip install`, no
+Node. Without Python, the skills still work: the assistant writes the `.excalidraw` JSON itself from
+`references/excalidraw-format.md` and pastes the snippet from `assets/` into the page. Only the SVG export has no
+script-free path; use Excalidraw's own Export image instead.
+
+Try the diagram tool on macOS (Python from Xcode Command Line Tools is at `/usr/bin/python3`):
+
+```bash
+cd ~/Desktop
+python3 -I ~/.cursor/skills/excalidraw-diagram/scripts/excalidraw-tool.py new ~/.cursor/skills/excalidraw-diagram/assets/example-spec.json test.excalidraw
+python3 -I ~/.cursor/skills/excalidraw-diagram/scripts/excalidraw-tool.py check test.excalidraw
+python3 -I ~/.cursor/skills/excalidraw-diagram/scripts/excalidraw-tool.py svg test.excalidraw test.svg
+open -a Safari test.svg
+```
+
+If you cloned the whole repo instead of copying the three folders, the path is
+`~/.cursor/skills/cursor-skill-pack/design/excalidraw-diagram/...`.
 
 The HTML page skills also ship `assets/*.html` snippets with inline CSS and JavaScript. They are not run in Cursor:
 they are pasted into the pages the assistant writes and run in your browser when you open the page. They make no
