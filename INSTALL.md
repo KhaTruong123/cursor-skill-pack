@@ -41,6 +41,13 @@ To update later, run `git pull` inside that folder, then restart Cursor.
 4. Copy the role folders you want (`ba`, `po-pm`, `design`, `solution-design`, `common`) into the skill folder from
    the table above. Example result on Windows: `C:\Users\<you>\.cursor\skills\ba\ak-scenario\SKILL.md`.
 
+Only the HTML page skills, on macOS (after unzipping into `~/Downloads/cursor-skill-pack-main`):
+
+```bash
+mkdir -p ~/.cursor/skills
+cp -R ~/Downloads/cursor-skill-pack-main/design/html-page-style ~/Downloads/cursor-skill-pack-main/design/html-toc-nav ~/Downloads/cursor-skill-pack-main/design/excalidraw-diagram ~/.cursor/skills/
+```
+
 To update later, download the ZIP again and replace the folders.
 
 ## Check that it works
@@ -61,6 +68,23 @@ If no skill shows up:
 Instead of the home folder, you can copy skills into a project at `<project>/.cursor/skills/`. They then load only in
 that project.
 
+## Check the HTML page skills
+
+1. Quit Cursor fully and open it again. In Agent chat type `/` and look for `html-page-style`, `html-toc-nav` and
+   `excalidraw-diagram`.
+2. In an empty folder, ask: "Make an HTML page that explains a 4-step leave approval process, with a diagram."
+   You should get one `.html` file and one `.excalidraw` file side by side.
+3. Open the `.html` file in Chrome. It has a table of contents on the left, a hand-drawn diagram, and under the diagram a
+   link to download the `.excalidraw` file.
+4. Turn off Wi-Fi and open the page again. Text, font and diagram still show.
+5. Open excalidraw.com, menu, Open, pick the `.excalidraw` file. The diagram opens and you can edit it. After you save
+   it back (Save to disk, overwrite), ask Cursor to "sync the diagram back into the page".
+
+A finished example: `design/html-page-style/examples/example-page.html` with `examples/kit-flow.excalidraw`.
+
+Optional fallback for older Cursor versions without skills: paste `cursor-rules/html-pages.md` into **User Rules**. It
+points the assistant at the three skill files.
+
 ## What is not included
 
 No scripts, with one optional exception. Every step in these skills is something the Cursor assistant does by reading
@@ -69,6 +93,18 @@ and writing text files, so nothing needs Python, Node or admin rights.
 The exception is `solution-design/ak-tech-graph/scripts/generate-from-template.py`. It draws an SVG diagram from a
 JSON description. It uses only the Python standard library: no `pip install`, no network, no other programs. You
 can skip it, and the skill still works by writing the SVG by hand.
+
+Two more optional scripts, same rules (standard library only, no network, no other programs, run with `-I`):
+
+- `design/html-toc-nav/scripts/inject-toc-nav-into-html.py` adds or refreshes the table of contents in HTML files.
+- `design/excalidraw-diagram/scripts/sync-excalidraw-into-html.py` copies each `.excalidraw` file into its page and
+  checks the file for broken references.
+
+Without Python, both skills tell the assistant to paste the snippet from `assets/` into the page instead.
+
+The HTML page skills also ship `assets/*.html` snippets with inline CSS and JavaScript. They are not run in Cursor:
+they are pasted into the pages the assistant writes and run in your browser when you open the page. They make no
+network calls. The diagram snippet embeds the Patrick Hand font as data, so pages work when web fonts are blocked.
 
 To use it on macOS, check that you have Python 3.10 or newer at `/usr/local/bin/python3`:
 

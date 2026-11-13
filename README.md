@@ -1,8 +1,9 @@
 # Cursor skill pack
 
 Private, personal skill pack for Business Analyst, Product Owner, Project Manager, Designer and Solution Design work
-in Cursor. Text only, with one exception: `ak-tech-graph` keeps one optional Python script that uses only the
-standard library (see `INSTALL.md`). Install steps are in `INSTALL.md`. Authors and licenses are in `LICENSE-NOTICE.md`.
+in Cursor. Mostly text. The exceptions: `ak-tech-graph`, `html-toc-nav` and `excalidraw-diagram` each keep one
+optional Python script that uses only the standard library, and the three HTML page skills ship small HTML snippets with
+inline CSS and JavaScript that run inside the pages they produce (see `INSTALL.md`). Install steps are in `INSTALL.md`. Authors and licenses are in `LICENSE-NOTICE.md`.
 
 ## ba/ (Business Analyst)
 
@@ -39,6 +40,9 @@ standard library (see `INSTALL.md`). Install steps are in `INSTALL.md`. Authors 
 | `ak-design-system` | Define design tokens and component specs (primitive, semantic, component). |
 | `ak-onboarding-cro` | Improve onboarding and first-run activation. |
 | `ak-frontend-design` | Design polished UI pages and audit existing UI for polish. |
+| `html-page-style` | Write a calm, single-file HTML page or report (paper colors, system font, one reading column, light and dark mode) that works with no network. |
+| `html-toc-nav` | Add a table of contents to an HTML page: a collapsible bar on a phone, a left sidebar on a wide screen, built from the page headings. |
+| `excalidraw-diagram` | Draw a hand-drawn diagram as a `.excalidraw` file that opens and stays editable in Excalidraw, and show it inside an HTML page with no network. Use this instead of Mermaid for diagrams in HTML pages. |
 
 ## solution-design/ (Solution Design)
 
