@@ -147,6 +147,28 @@ Always run the script with `-I`, which makes Python ignore installed packages an
 
 Open `test.svg` in Safari to see the result. In Cursor, keep auto-run of terminal commands off, so you approve each run.
 
+## Review pages with comments (doc-review-html)
+
+`design/doc-review-html` turns a markdown file into a review page: you select text, leave comments, and the assistant
+fixes the markdown from them. Unlike the other HTML skills, it needs its scripts. They use only the Python standard
+library (Python 3.9 or newer, the one at `/usr/bin/python3` is fine), make no network calls and run with `-I`.
+
+- Keep `doc-review-html` and `html-toc-nav` in the same parent folder. The build looks for the table of contents
+  script next to it.
+- Comments are saved by a small local server on `127.0.0.1:47615`. The build starts it. It listens only on this
+  machine and stops at logout. If background programs are not allowed on the laptop, start it by hand when you review.
+- Try it on macOS:
+
+```bash
+printf '# Test\n\n## One\n\nHello.\n\n## Two\n\nWorld.\n\n## Three\n\nDone.\n' > ~/Desktop/review-test.md
+/usr/bin/python3 -I ~/.cursor/skills/cursor-skill-pack/design/doc-review-html/scripts/build-review-page.py ~/Desktop/review-test.md --round 1 --title "Test"
+```
+
+  Open the printed `Open:` link, select a word, add a comment and save. A file `review-test.review-comments.round1.json`
+  appears next to the markdown.
+- Fonts: pages ask for Space Grotesk, IBM Plex Sans and IBM Plex Mono and fall back to the system font. Nothing is
+  downloaded. Install those three free fonts on the laptop for the full look.
+
 ## Let Cursor pick the skill (skill router rule)
 
 `cursor-rules/skill-router.md` tells Cursor to read each request, pick one skill from this pack, open its `SKILL.md`

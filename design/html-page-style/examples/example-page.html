@@ -5,33 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gói trang HTML cho Cursor</title>
 <style>
-:root{--paper:#fffdf8;--rule:#e4ded2;--fg:#23262b;--muted:#60666f;--accent:#1f6f8b;--accent-soft:#dcebf0;--ok:#2f7d4a;--warn:#a2581a;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#17191c;--rule:#33373d;--fg:#e6e8eb;--muted:#a0a6ae;--accent:#7cc0d8;--accent-soft:#1e3540;--ok:#8cc79a;--warn:#e0a56a}}
-:root[data-theme="dark"]{--paper:#17191c;--rule:#33373d;--fg:#e6e8eb;--muted:#a0a6ae;--accent:#7cc0d8;--accent-soft:#1e3540;--ok:#8cc79a;--warn:#e0a56a}
+:root{--paper:#f6f7f5;--surface:#ffffff;--rule:#d9dfdc;--fg:#1c2321;--muted:#5a6662;--accent:#1f6f5c;--accent-soft:#e2efea;--ok:#1f6f5c;--warn:#9a5b12;--display:"Space Grotesk","Segoe UI",system-ui,sans-serif;--sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121715;--surface:#1a211e;--rule:#2e3833;--fg:#e4ebe8;--muted:#9aa8a3;--accent:#6cc4aa;--accent-soft:#1f3a31;--ok:#6cc4aa;--warn:#e0a85a}}
+:root[data-theme="dark"]{--paper:#121715;--surface:#1a211e;--rule:#2e3833;--fg:#e4ebe8;--muted:#9aa8a3;--accent:#6cc4aa;--accent-soft:#1f3a31;--ok:#6cc4aa;--warn:#e0a85a}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--fg)}
-body{font-family:var(--sans);font-size:16px;line-height:1.55}
-main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:24px;line-height:1.25;margin:8px 0 4px}
-h2{font-size:19px;margin:32px 0 8px;padding-top:8px;border-top:1px solid var(--rule)}
-h3{font-size:16px;margin:20px 0 6px}
-p,li{margin:6px 0}
-ul,ol{padding-left:20px}
+body{font-family:var(--sans);font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}
+h1{font:600 clamp(28px,5vw,38px)/1.15 var(--display);margin:0 0 10px;text-wrap:balance}
+h2{font:600 21px/1.3 var(--display);margin:40px 0 12px;text-wrap:balance}
+h3{font:600 17px/1.35 var(--display);margin:24px 0 8px}
+p{margin:0 0 12px;max-width:65ch}
+ul,ol{padding-left:22px;margin:0 0 14px;max-width:65ch}
+li{margin:0 0 8px}
+li::marker{color:var(--accent)}
 .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
-code{font-family:var(--mono);font-size:13px;background:var(--accent-soft);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
-pre{font-family:var(--mono);font-size:13px;background:var(--accent-soft);padding:10px 12px;border-radius:6px;overflow-x:auto}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--rule);padding:12px 14px;border-radius:10px;overflow-x:auto}
 pre code{background:none;padding:0}
 a{color:var(--accent);overflow-wrap:anywhere}
-.tbl{overflow-x:auto;margin:10px 0}
-table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
-th,td{border:1px solid var(--rule);padding:7px 8px;vertical-align:top;text-align:left}
-th{background:var(--accent-soft)}
-td:first-child{font-weight:600}
+.tbl{overflow-x:auto;margin:10px 0 20px;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{border-bottom:1px solid var(--rule);padding:12px 14px;vertical-align:top;text-align:left}
+th{font:500 12px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;min-width:150px}
+td .note{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 .ok{color:var(--ok);font-weight:600}
 .warn{color:var(--warn);font-weight:600}
 .src{font-size:13px;color:var(--muted)}
 .src li{margin:4px 0}
-@media print{body{font-size:12pt}h2{break-after:avoid}}
+@media print{body{font-size:12pt}h2{break-after:avoid}.tbl{border:none}}
 </style>
 </head>
 <body>

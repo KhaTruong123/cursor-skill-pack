@@ -12,7 +12,7 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
   AgentKit changes on top of them ship in the paid kit, so treat those changes as personal use as well.
 - `pm-brainstorm` is a personal skill by KhaTruong123, adapted from the ClaudeKit Engineer brainstorm skill (MIT).
 - `cursor-rules/kelvin-plain.md` is a personal reply-style rule by KhaTruong123. It is not a skill.
-- `html-page-style`, `html-toc-nav` and `excalidraw-diagram` (in `design/`) are personal skills by KhaTruong123, with
+- `html-page-style`, `html-toc-nav`, `excalidraw-diagram` and `doc-review-html` (in `design/`) are personal skills by KhaTruong123, with
   their scripts, HTML snippets and diagram renderer. `cursor-rules/html-pages.md` is a personal rule that points to them.
 - `excalidraw-diagram` embeds the **Patrick Hand** font (Copyright 2010-2012 Patrick Wagesreiter) under the **SIL Open
   Font License 1.1**. The full licence text ships at `design/excalidraw-diagram/assets/patrick-hand-OFL.txt`. The font

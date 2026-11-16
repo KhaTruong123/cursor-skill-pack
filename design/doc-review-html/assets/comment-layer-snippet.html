@@ -1,0 +1,904 @@
+<style>
+/* Lớp comment: chỉ có tác dụng khi trang mở từ file hoặc 127.0.0.1/localhost. Mọi class bắt đầu bằng cl- hoặc rv-, không reset CSS toàn cục. */
+:root{--cl-mark:#ffe58a;--cl-mark-flash:#ffb020;--cl-on-accent-default:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cl-mark:#6b5a12;--cl-mark-flash:#b8860b;--cl-on-accent-default:#0d1117}}
+:root[data-theme="dark"]{--cl-mark:#6b5a12;--cl-mark-flash:#b8860b;--cl-on-accent-default:#0d1117}
+html.cl-on mark.rv-hl{background:var(--cl-mark);color:inherit;border-radius:2px;cursor:pointer;padding:1px 0}
+html.cl-on .rv-hl-block{box-shadow:inset 4px 0 0 var(--cl-mark-flash);background:var(--cl-mark);cursor:pointer}
+html.cl-on mark.rv-hl.rv-flash,html.cl-on .rv-hl-block.rv-flash{background:var(--cl-mark-flash);transition:background .2s}
+.cl-ui{--cl-paper:var(--paper,#fff);--cl-fg:var(--fg,#1f2328);--cl-muted:var(--muted,#667085);--cl-rule:var(--rule,#dcdfe4);--cl-accent:var(--accent,#0b6bcb);--cl-soft:var(--accent-soft,#e6f0fb);
+ --cl-warn:var(--warn,#b25e09);--cl-ok:var(--ok,#1a7f4b);--cl-danger:var(--danger,#b42318);--cl-on-accent:var(--accent-ink,var(--cl-on-accent-default));
+ font-family:var(--sans,system-ui,-apple-system,"Segoe UI",sans-serif);font-size:14px;line-height:1.5;color:var(--cl-fg);box-sizing:border-box;text-align:left}
+.cl-ui *,.cl-ui *::before,.cl-ui *::after{box-sizing:border-box}
+.cl-ui [hidden]{display:none!important}
+.cl-ui button{font:inherit;font-size:14px;line-height:1.2;cursor:pointer;border-radius:6px;border:1px solid var(--cl-rule);background:var(--cl-paper);color:var(--cl-fg);padding:6px 10px;margin:0}
+.cl-ui button:hover{border-color:var(--cl-accent)}
+.cl-ui button.cl-primary{background:var(--cl-accent);color:var(--cl-on-accent);border-color:var(--cl-accent);font-weight:600}
+.cl-ui button.cl-small{font-size:13px;padding:2px 8px}
+.cl-ui button.cl-danger:hover{border-color:var(--cl-danger);color:var(--cl-danger)}
+.cl-ui textarea{display:block;width:100%;margin:0;font:inherit;font-size:14px;color:var(--cl-fg);background:var(--cl-paper);border:1px solid var(--cl-rule);border-radius:6px;padding:8px;resize:vertical}
+.cl-ui textarea:focus{outline:2px solid var(--cl-accent);outline-offset:-1px}
+.cl-ui code{font-size:.88em;padding:1px 4px;border-radius:4px;background:var(--cl-soft);overflow-wrap:anywhere}
+
+.cl-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9000;border-radius:999px!important;padding:10px 16px!important;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:right .2s,bottom .2s}
+.cl-fab.cl-open{right:calc(min(var(--cl-drawer-w,340px),90vw) + 16px)}
+.cl-drawer{position:fixed;top:0;right:0;bottom:0;width:var(--cl-drawer-w,340px);max-width:90vw;z-index:8990;display:flex;flex-direction:column;background:var(--cl-paper);border-left:1px solid var(--cl-rule);
+ box-shadow:-4px 0 24px rgba(0,0,0,.18);transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
+.cl-drawer.cl-open{transform:none;visibility:visible;transition:transform .2s}
+.cl-grip{position:absolute;left:-4px;top:0;bottom:0;width:8px;z-index:2;cursor:col-resize;touch-action:none}
+.cl-grip::after{content:"";position:absolute;left:3px;top:50%;width:2px;height:44px;margin-top:-22px;border-radius:2px;background:var(--cl-rule)}
+.cl-grip:hover::after,html.cl-dragging .cl-grip::after{background:var(--cl-accent)}
+html.cl-dragging,html.cl-dragging *{cursor:col-resize!important;user-select:none!important}
+/* Ngăn kéo mở từ 1000px trở lên: đẩy nội dung sang trái thay vì đè lên. */
+html.cl-on body{transition:padding-right .2s}
+html.cl-dragging body{transition:none}
+body.cl-drawer-open{padding-right:var(--cl-drawer-w)}
+.cl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cl-rule);flex:none}
+.cl-title{font-size:15px;font-weight:700}
+.cl-body{flex:1 1 auto;overflow-y:auto;padding:12px 14px 24px;min-height:0}
+.cl-help{margin:0 0 10px;padding:8px 10px;border-left:4px solid var(--cl-accent);background:var(--cl-soft);border-radius:0 6px 6px 0;font-size:13px}
+.cl-warn{margin:0 0 10px;padding:8px 10px;border-left:4px solid var(--cl-warn);color:var(--cl-warn);background:var(--cl-paper);font-size:13px}
+.cl-status{font-size:13px;margin:0 0 8px;padding:6px 8px;border-radius:6px;border:1px solid currentColor;overflow-wrap:anywhere}
+.cl-status.ok{color:var(--cl-ok)} .cl-status.warn{color:var(--cl-warn)}
+.cl-tools{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+.cl-toast{display:none;margin:8px 0;padding:8px 10px;border-radius:6px;font-size:13px;border:1px solid var(--cl-ok);color:var(--cl-ok)}
+.cl-toast.show{display:block}
+.cl-ui textarea.cl-fallback{display:none;height:120px;margin:8px 0}
+.cl-general{border-top:1px solid var(--cl-rule);border-bottom:1px solid var(--cl-rule);padding:10px 0;margin:10px 0}
+.cl-general label{display:block;font-weight:600;margin:0 0 6px}
+.cl-general button{margin-top:6px}
+.cl-count{color:var(--cl-muted);font-size:13px;margin:0 0 8px}
+.cl-item{border:1px solid var(--cl-rule);border-radius:6px;padding:8px 10px;margin:0 0 8px;cursor:pointer}
+.cl-item:hover,.cl-item.cl-flash{border-color:var(--cl-accent)}
+.cl-item .cl-sec{font-size:12px;color:var(--cl-muted);text-transform:uppercase;letter-spacing:.03em}
+.cl-item .cl-quote,.cl-pop .cl-quote{font-style:italic;color:var(--cl-muted);border-left:3px solid var(--cl-mark-flash);padding-left:8px;margin:4px 0}
+.cl-item .cl-lost{font-size:12px;color:var(--cl-warn)}
+.cl-item .cl-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.cl-item .cl-actions{margin-top:6px;display:flex;gap:6px}
+.cl-empty{color:var(--cl-muted);font-style:italic}
+.cl-res{margin:0 0 10px;border:1px solid var(--cl-rule);border-radius:8px;padding:6px 10px}
+.cl-res summary{cursor:pointer;font-weight:600;font-size:13px}
+.cl-res-item{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--cl-rule);font-size:13px}
+.cl-res-item:first-of-type{border-top:0;padding-top:0}
+.cl-res-item .cl-q{color:var(--cl-muted);font-style:italic}
+.cl-res-item .cl-lbl{font-weight:600}
+.cl-chip{display:inline-block;font-size:12px;padding:0 8px;border-radius:10px;border:1px solid currentColor;margin-left:6px}
+.cl-chip.done,.cl-chip.answered{color:var(--cl-ok)} .cl-chip.needs-decision{color:var(--cl-warn)} .cl-chip.declined{color:var(--cl-muted)}
+
+.cl-add{position:absolute;z-index:9050;display:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cl-pop{position:absolute;z-index:9100;display:none;width:340px;max-width:calc(100vw - 24px);background:var(--cl-paper);border:1px solid var(--cl-accent);border-radius:8px;padding:12px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.cl-pop .cl-quote{max-height:70px;overflow:auto;margin:0 0 8px}
+.cl-pop .cl-row{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;align-items:center}
+.cl-pop .cl-hint{color:var(--cl-muted);font-size:12px;margin-right:auto}
+
+@media (max-width:999px){
+ .cl-drawer{top:auto;left:0;right:0;width:auto;max-width:none;height:60vh;border-left:0;border-top:1px solid var(--cl-rule);box-shadow:0 -4px 24px rgba(0,0,0,.18);transform:translateY(105%)}
+ .cl-drawer.cl-open{transform:none}
+ .cl-grip{display:none}
+ .cl-fab.cl-open{right:16px;bottom:calc(60vh + 12px)}
+}
+@media print{.cl-ui{display:none!important}}
+</style>
+<script>
+(function () {
+  'use strict';
+  // Chỉ chạy khi trang mở từ file hoặc từ máy này. Bản đăng lên claude.ai không hiện gì.
+  var host = location.hostname;
+  if (!(location.protocol === 'file:' || host === '127.0.0.1' || host === 'localhost')) { return; }
+  var metaEl = document.getElementById('review-meta');
+  var META;
+  try { META = JSON.parse(metaEl.textContent); } catch (e) { return; }
+  document.documentElement.classList.add('cl-on');
+
+  var KEY = 'doc-review:' + META.slug + ':round' + META.round;
+  var GENERAL_SECTION = '(Cả tài liệu)';
+  var STATUS = { 'done': 'Đã sửa', 'answered': 'Đã trả lời', 'needs-decision': 'Chờ bạn quyết', 'declined': 'Giữ nguyên' };
+  var root = document.querySelector('[data-toc-root]') || document.querySelector('article.paper') ||
+             document.querySelector('article') || document.querySelector('main') || document.body;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+
+  // ---------- giao diện: nút nổi, ngăn kéo bên phải, nút "Thêm comment", hộp gõ ----------
+  var fab = el('button', 'cl-ui cl-fab cl-primary');
+  fab.type = 'button';
+  fab.setAttribute('aria-expanded', 'false');
+
+  var drawer = el('aside', 'cl-ui cl-drawer');
+  drawer.setAttribute('aria-label', 'Comment');
+  drawer.innerHTML =
+    '<div class="cl-grip" data-r="grip" role="separator" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng"></div>' +
+    '<div class="cl-head"><div class="cl-title">Comment của bạn</div>' +
+    '<button type="button" class="cl-small" data-r="close">Đóng</button></div>' +
+    '<div class="cl-body">' +
+    '<div data-r="resolved"></div>' +
+    '<div class="cl-help"><b>Cách review:</b> bôi đen chữ, bấm <b>Thêm comment</b> (hoặc nhấn <b>⌘ + Return</b>), gõ, bấm <b>Lưu</b>; xong thì báo trợ lý AI: <b>đọc comment review</b>. ' +
+    'Mỗi lần lưu, sửa hoặc xoá, comment tự ghi vào file <code data-r="file"></code> nằm cạnh trang này.</div>' +
+    '<div class="cl-warn" data-r="nofile" hidden>Comment đang chỉ nằm trong trình duyệt này, chưa ghi ra file. Nhắn trợ lý AI: <b>bật server review</b>, rồi tải lại trang. Nếu cần gấp thì bấm Tải file comment hoặc Copy bên dưới.</div>' +
+    '<div class="cl-warn" data-r="storage" hidden>Trình duyệt này không lưu được comment khi đóng trang. Hãy bấm Tải file comment hoặc Copy trước khi đóng.</div>' +
+    '<div class="cl-status" data-r="status" role="status" hidden></div>' +
+    '<div class="cl-tools"><button type="button" data-r="download">Tải file comment (.json)</button>' +
+    '<button type="button" data-r="copy">Copy để dán vào chat</button></div>' +
+    '<div class="cl-toast" data-r="toast" role="status"></div>' +
+    '<textarea class="cl-fallback" data-r="fallback" readonly></textarea>' +
+    '<div class="cl-general"><label for="cl-general-text">Comment chung cho cả trang</label>' +
+    '<textarea id="cl-general-text" data-r="generalText" rows="3" placeholder="Ví dụ: trang dài quá, phần 4 khó hiểu..."></textarea>' +
+    '<button type="button" data-r="generalSave">Thêm comment chung</button></div>' +
+    '<div class="cl-count" data-r="count"></div>' +
+    '<div data-r="list"></div></div>';
+
+  var addBtn = el('button', 'cl-ui cl-add cl-primary', 'Thêm comment (⌘↵)');
+  addBtn.type = 'button';
+  var pop = el('div', 'cl-ui cl-pop');
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-label', 'Thêm comment');
+  pop.innerHTML =
+    '<div class="cl-quote" data-r="quote"></div>' +
+    '<textarea data-r="text" rows="4" placeholder="Bạn chưa hiểu gì, hoặc muốn sửa gì ở đoạn này?"></textarea>' +
+    '<div class="cl-row"><span class="cl-hint">Cmd/Ctrl + Enter để lưu</span>' +
+    '<button type="button" data-r="cancel">Huỷ</button>' +
+    '<button type="button" class="cl-primary" data-r="save">Lưu</button></div>';
+
+  document.body.appendChild(fab);
+  document.body.appendChild(drawer);
+  document.body.appendChild(addBtn);
+  document.body.appendChild(pop);
+
+  function part(node, name) { return node.querySelector('[data-r="' + name + '"]'); }
+  var listEl = part(drawer, 'list');
+  var statusEl = part(drawer, 'status');
+  var toastEl = part(drawer, 'toast');
+  var copyFallback = part(drawer, 'fallback');
+  var popText = part(pop, 'text');
+  var popQuote = part(pop, 'quote');
+  part(drawer, 'file').textContent = META.comments_file;
+
+  if (META.resolved && META.resolved.length) {
+    var det = el('details', 'cl-res');
+    det.appendChild(el('summary', '', 'Vòng trước: trợ lý AI đã xử lý (' + META.resolved.length + ' comment)'));
+    META.resolved.forEach(function (it) {
+      var row = el('div', 'cl-res-item');
+      if (it.quote) { row.appendChild(el('div', 'cl-q', '"' + it.quote + '"')); }
+      var a = el('div');
+      a.appendChild(el('span', 'cl-lbl', 'Bạn comment: '));
+      a.appendChild(document.createTextNode(it.comment || ''));
+      row.appendChild(a);
+      var b = el('div');
+      b.appendChild(el('span', 'cl-lbl', 'trợ lý AI đã làm: '));
+      b.appendChild(document.createTextNode(it.action || ''));
+      var label = STATUS[it.status] || it.status;
+      if (label) { b.appendChild(el('span', 'cl-chip ' + (STATUS[it.status] ? it.status : ''), label)); }
+      row.appendChild(b);
+      det.appendChild(row);
+    });
+    part(drawer, 'resolved').appendChild(det);
+  }
+
+  // Độ rộng ngăn kéo (từ 1000px trở lên): 240px đến 60vw, mặc định 340px, nhớ lại lần sau.
+  var DRAWER_MIN = 240, DRAWER_DEFAULT = 340, MIN_CONTENT = 480, SHEET_BELOW = 1000;
+  var WIDTH_KEY = KEY + ':drawerw';
+  var drawerW = DRAWER_DEFAULT;
+  try {
+    var savedW = parseInt(localStorage.getItem(WIDTH_KEY), 10);
+    if (savedW > 0) { drawerW = savedW; }
+  } catch (e) { /* storage bị chặn: dùng độ rộng mặc định */ }
+
+  function clampWidth(w) {
+    return Math.round(Math.max(DRAWER_MIN, Math.min(w, window.innerWidth * 0.6)));
+  }
+  // Đẩy nội dung trang bằng padding-right của body. Nếu phần còn lại hẹp hơn 480px thì không đẩy
+  // (ngăn kéo đè lên) để bài viết không bị bóp nát; người dùng thu hẹp hoặc đóng ngăn kéo.
+  function syncLayout() {
+    var root = document.documentElement;
+    drawerW = clampWidth(drawerW);
+    root.style.setProperty('--cl-drawer-w', drawerW + 'px');
+    var wide = window.innerWidth >= SHEET_BELOW;
+    var cs = getComputedStyle(document.body);
+    var room = root.clientWidth - parseFloat(cs.paddingLeft || 0) - drawerW;
+    document.body.classList.toggle('cl-drawer-open', isOpen() && wide && room >= MIN_CONTENT);
+  }
+  function setOpen(v) {
+    drawer.classList.toggle('cl-open', v);
+    fab.classList.toggle('cl-open', v);
+    fab.setAttribute('aria-expanded', v ? 'true' : 'false');
+    syncLayout();
+  }
+  function isOpen() { return drawer.classList.contains('cl-open'); }
+  fab.addEventListener('click', function () { setOpen(!isOpen()); });
+  part(drawer, 'close').addEventListener('click', function () { setOpen(false); });
+  drawer.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); fab.focus(); } });
+  // Đo lại sau khi trình duyệt tính xong CSS của kích thước mới (zoom, đổi cỡ cửa sổ, mục lục đổi chế độ).
+  function syncSoon() { syncLayout(); window.requestAnimationFrame(syncLayout); }
+  window.addEventListener('resize', syncSoon);
+  if (window.ResizeObserver) { new ResizeObserver(syncLayout).observe(document.documentElement); }
+  [SHEET_BELOW, 1180].forEach(function (w) {
+    var mq = window.matchMedia('(min-width: ' + w + 'px)');
+    if (mq.addEventListener) { mq.addEventListener('change', syncSoon); }
+  });
+
+  // Tay nắm kéo ở mép trái ngăn kéo (chuột và cảm ứng).
+  var grip = part(drawer, 'grip');
+  grip.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    grip.setPointerCapture(e.pointerId);
+    document.documentElement.classList.add('cl-dragging');
+  });
+  grip.addEventListener('pointermove', function (e) {
+    if (!grip.hasPointerCapture(e.pointerId)) { return; }
+    drawerW = window.innerWidth - e.clientX;
+    syncLayout();
+  });
+  function endDrag(e) {
+    if (!grip.hasPointerCapture(e.pointerId)) { return; }
+    grip.releasePointerCapture(e.pointerId);
+    document.documentElement.classList.remove('cl-dragging');
+    try { localStorage.setItem(WIDTH_KEY, String(drawerW)); } catch (err) { /* không lưu được thì thôi */ }
+  }
+  grip.addEventListener('pointerup', endDrag);
+  grip.addEventListener('pointercancel', endDrag);
+  syncLayout();
+
+  // ---------- trạng thái ----------
+  var blocks = Array.prototype.slice.call(root.querySelectorAll('[data-block-id]'));
+  var blockIndex = {};
+  blocks.forEach(function (b, i) { blockIndex[b.getAttribute('data-block-id')] = i; });
+
+  // File comment nằm cạnh trang. Chỉ ghi được khi trang chạy qua server nhỏ
+  // (review-comment-file-server.py); trang mở từ file tự chuyển sang server nếu server đang chạy.
+  var SERVER = 'http://127.0.0.1:' + META.server_port;
+  var viaServer = /^https?:$/.test(location.protocol) && location.pathname === '/review';
+  var fileUrl = viaServer
+    ? '/comments?path=' + encodeURIComponent(new URLSearchParams(location.search).get('path') || '') + '&round=' + META.round
+    : null;
+  var dirty = false;   // thay đổi chưa ghi ra file
+  var deleted = [];    // id comment đã xoá, để lần gộp sau không đem chúng về
+  var saving = false, saveAgain = false, retryTimer = null;
+
+  var comments = [];   // [{id, block_id, section, quote, anchor_quote, anchor_offset, comment, created_at}]
+  var lost = {};       // id comment -> true khi không tìm lại được đoạn chữ
+  var pending = null;  // vùng bôi đen lúc nút nổi hiện ra
+  var storageOk = true;
+  var toastTimer = null;
+
+  // ---------- bộ nhớ trình duyệt (luôn bọc try: file:// và cửa sổ riêng tư có thể ném lỗi) ----------
+  function loadComments() {
+    try {
+      localStorage.setItem(KEY + ':probe', '1');
+      localStorage.removeItem(KEY + ':probe');
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) { comments = parsed; }
+      }
+      dirty = localStorage.getItem(KEY + ':dirty') === '1';
+      var gone = JSON.parse(localStorage.getItem(KEY + ':deleted') || '[]');
+      if (Array.isArray(gone)) { deleted = gone; }
+    } catch (e) { storageOk = false; }
+  }
+  function saveLocal() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(comments));
+      localStorage.setItem(KEY + ':deleted', JSON.stringify(deleted));
+      storageOk = true;
+    } catch (e) { storageOk = false; }
+    // Khi đã có file comment thì bộ nhớ trình duyệt chỉ là bản dự phòng.
+    part(drawer, 'storage').hidden = storageOk || !!fileUrl;
+  }
+  function saveComments() {
+    saveLocal();
+    if (fileUrl) { setDirty(true); pushToFile(); }
+  }
+
+  // ---------- file comment ----------
+  function setDirty(v) {
+    dirty = v;
+    try {
+      if (v) { localStorage.setItem(KEY + ':dirty', '1'); }
+      else { localStorage.removeItem(KEY + ':dirty'); }
+    } catch (e) { /* storage bị chặn: cờ này chỉ có ý nghĩa qua các lần tải lại */ }
+  }
+  function setFileStatus(kind, msg) {
+    statusEl.className = 'cl-status ' + kind;
+    statusEl.textContent = msg;
+    statusEl.hidden = false;
+  }
+  function clock() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  // Giữ mọi thứ trong `base`, thêm comment từ `extra` mà base chưa có. Comment đã xoá không bao giờ quay lại.
+  function union(base, extra) {
+    var seen = {};
+    base.forEach(function (c) { seen[c.id] = true; });
+    deleted.forEach(function (id) { seen[id] = true; });
+    return base.concat(extra.filter(function (c) { return c && c.id && !seen[c.id]; }));
+  }
+  function addDeleted(ids) {
+    (Array.isArray(ids) ? ids : []).forEach(function (id) {
+      if (deleted.indexOf(id) < 0) { deleted.push(id); }
+    });
+  }
+
+  function pushToFile() {
+    if (!fileUrl) { return; }
+    if (saving) { saveAgain = true; return; }
+    saving = true;
+    clearTimeout(retryTimer);
+    fetch(fileUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                     body: JSON.stringify(exportPayload()) })
+      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } })
+      .then(function () {
+        saving = false;
+        if (saveAgain) { saveAgain = false; pushToFile(); return; }
+        setDirty(false);
+        setFileStatus('ok', 'Đã lưu vào file ' + META.comments_file + ' lúc ' + clock() + '.');
+      })
+      .catch(function () {
+        saving = false; saveAgain = false;
+        setFileStatus('warn', 'Chưa ghi được ra file. Comment vẫn còn trong trình duyệt này, trang đang tự thử lại. Nếu vẫn lỗi, nhắn trợ lý AI: bật server review.');
+        retryTimer = setTimeout(pushToFile, 5000);
+      });
+  }
+
+  // File là bản đúng. Hai thứ được gộp vào file: thay đổi trình duyệt này chưa ghi được (dirty),
+  // và comment chuyển sang từ trang mở bằng file://.
+  function pullFromFile(extra) {
+    fetch(fileUrl, { cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 404) { return null; }
+        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        return r.json();
+      })
+      .then(function (data) {
+        var fromFile = data && Array.isArray(data.comments) ? data.comments : [];
+        addDeleted(data && data.deleted_ids);
+        var merged = dirty ? union(comments, fromFile) : fromFile;
+        var needsWrite = dirty;
+        if (extra && extra.length) {
+          var before = merged.length;
+          merged = union(merged, extra);
+          needsWrite = needsWrite || merged.length !== before;
+        }
+        comments = merged.filter(function (c) { return deleted.indexOf(c.id) < 0; });
+        saveLocal();
+        renderAll();
+        if (needsWrite) { setDirty(true); pushToFile(); }
+        else {
+          setFileStatus('ok', data ? 'Đã nạp ' + comments.length + ' comment từ file ' + META.comments_file + '.'
+                                   : 'Comment sẽ tự lưu vào file ' + META.comments_file + '.');
+        }
+      })
+      .catch(function () {
+        setFileStatus('warn', 'Chưa đọc được file comment, trang đang tự thử lại. Nếu vẫn lỗi, nhắn trợ lý AI: bật server review.');
+        retryTimer = setTimeout(function () { pullFromFile(extra); }, 5000);
+      });
+  }
+
+  // Comment mang theo trên địa chỉ (#import=...) từ trang mở bằng file://.
+  function takeImported() {
+    if (location.hash.indexOf('#import=') !== 0) { return []; }
+    var list = [];
+    try { list = JSON.parse(decodeURIComponent(location.hash.slice(8))); } catch (e) { list = []; }
+    history.replaceState(null, '', location.pathname + location.search);
+    return Array.isArray(list) ? list : [];
+  }
+
+  // Mở từ file://: nếu server đang chạy thì mở lại qua server và mang comment theo.
+  // Nếu không thì báo rõ là chưa có gì ghi ra file.
+  function handOverToServer() {
+    var noFile = function () { part(drawer, 'nofile').hidden = false; };
+    var path = encodeURIComponent(decodeURIComponent(location.pathname));
+    var probe = document.createElement('script');
+    probe.src = SERVER + '/state.js?path=' + path + '&round=' + META.round + '&t=' + Date.now();
+    probe.onload = function () {
+      var state = window.__docReviewState;
+      if (!state) { noFile(); return; }   // server chạy nhưng không phục vụ được trang này
+      // Chỉ comment mà file chưa từng thấy mới đi theo. Chúng vẫn lưu ở đây cho tới khi file có,
+      // nên chuyển không thành công cũng không mất gì.
+      var known = {};
+      state.ids.concat(state.deleted_ids).forEach(function (id) { known[id] = true; });
+      comments = comments.filter(function (c) { return !known[c.id]; });
+      saveLocal();
+      location.replace(SERVER + '/review?path=' + path +
+        (comments.length ? '#import=' + encodeURIComponent(JSON.stringify(comments)) : ''));
+    };
+    probe.onerror = noFile;
+    document.head.appendChild(probe);
+  }
+
+  // Quay lại tab: lấy những gì trình duyệt khác đã ghi.
+  document.addEventListener('visibilitychange', function () {
+    if (!fileUrl || document.hidden || dirty || saving) { return; }
+    if (pop.style.display === 'block' || listEl.querySelector('textarea')) { return; }
+    pullFromFile();
+  });
+
+  // ---------- chữ ----------
+  function squash(s) { return (s || '').replace(/\s+/g, ''); }
+  function truncate(s, n) { return s.length > n ? s.slice(0, n - 3) + '...' : s; }
+
+  // Chỉ mục các ký tự nhìn thấy của một khối, bỏ khoảng trắng, để quote vẫn khớp khi có xuống dòng
+  // hoặc thẻ inline ở giữa. Chữ trong svg/script/style không tính.
+  function textIndex(block) {
+    var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+    var chars = [], map = [], node;
+    while ((node = walker.nextNode())) {
+      var p = node.parentElement;
+      if (p && p.closest && p.closest('svg,script,style')) { continue; }
+      var t = node.nodeValue;
+      for (var i = 0; i < t.length; i++) {
+        if (!/\s/.test(t.charAt(i))) { chars.push(t.charAt(i)); map.push([node, i]); }
+      }
+    }
+    return { text: chars.join(''), map: map };
+  }
+
+  // ---------- highlight ----------
+  function clearHighlights() {
+    var marks = root.querySelectorAll('mark.rv-hl');
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i], parent = m.parentNode;
+      while (m.firstChild) { parent.insertBefore(m.firstChild, m); }
+      parent.removeChild(m);
+      parent.normalize();
+    }
+    var whole = root.querySelectorAll('.rv-hl-block');
+    for (var j = 0; j < whole.length; j++) {
+      whole[j].classList.remove('rv-hl-block');
+      whole[j].removeAttribute('data-cid');
+    }
+  }
+
+  function highlightIn(block, c) {
+    var needle = squash(c.anchor_quote || c.quote);
+    if (!needle) { return false; }
+    var idx = textIndex(block);
+    var at = -1;
+    if (typeof c.anchor_offset === 'number' &&
+        idx.text.substr(c.anchor_offset, needle.length) === needle) {
+      at = c.anchor_offset;
+    } else {
+      at = idx.text.indexOf(needle);
+    }
+    if (at < 0) { return false; }
+    // Gom các ký tự khớp theo từng text node, bọc mỗi nhóm trong một <mark>.
+    var segs = [];
+    for (var i = at; i < at + needle.length; i++) {
+      var m = idx.map[i], last = segs[segs.length - 1];
+      if (last && last.node === m[0]) { last.to = m[1] + 1; }
+      else { segs.push({ node: m[0], from: m[1], to: m[1] + 1 }); }
+    }
+    segs.forEach(function (s) {
+      var r = document.createRange();
+      r.setStart(s.node, s.from);
+      r.setEnd(s.node, s.to);
+      var mark = document.createElement('mark');
+      mark.className = 'rv-hl';
+      mark.setAttribute('data-cid', c.id);
+      r.surroundContents(mark);
+    });
+    return true;
+  }
+
+  function applyHighlights() {
+    clearHighlights();
+    lost = {};
+    sortedComments().forEach(function (c) {
+      if (!c.block_id) { return; }
+      var block = blocks[blockIndex[c.block_id]];
+      if (block && highlightIn(block, c)) { return; }
+      // Quote không còn trong khối của nó: tìm ở mọi nơi trong trang.
+      for (var i = 0; i < blocks.length; i++) {
+        if (blocks[i] !== block && highlightIn(blocks[i], c)) { return; }
+      }
+      // Cách cuối: đánh dấu cả khối để comment vẫn có chỗ neo nhìn thấy. Nếu khối cũ không còn
+      // (trang đã sửa), tìm khối nhỏ nhất còn chứa phần đầu của đoạn chữ.
+      block = block || blockStartingWith(c);
+      if (block) {
+        block.classList.add('rv-hl-block');
+        if (!block.getAttribute('data-cid')) { block.setAttribute('data-cid', c.id); }
+        lost[c.id] = 'block';
+      } else {
+        lost[c.id] = 'gone';
+      }
+    });
+  }
+
+  function blockStartingWith(c) {
+    var head = squash(c.anchor_quote || c.quote).slice(0, 24);
+    if (head.length < 12) { return null; }
+    var hits = blocks.filter(function (b) { return textIndex(b).text.indexOf(head) >= 0; });
+    // Khối nhỏ nhất: khối không chứa khối nào khác trong số các khối khớp.
+    for (var i = 0; i < hits.length; i++) {
+      var h = hits[i];
+      if (!hits.some(function (o) { return o !== h && h.contains(o); })) { return h; }
+    }
+    return null;
+  }
+
+  function flash(elements, cls) {
+    elements.forEach(function (e) { e.classList.add(cls); });
+    setTimeout(function () {
+      elements.forEach(function (e) { e.classList.remove(cls); });
+    }, 1600);
+  }
+
+  function scrollToEl(target) {
+    var r = target.getBoundingClientRect();
+    // Ngăn kéo dưới màn hình hẹp che 60% phía dưới, nên đưa đoạn chữ lên phần trên.
+    var sheet = isOpen() && window.matchMedia('(max-width: 999px)').matches;
+    var offset = sheet ? window.innerHeight * 0.18 : window.innerHeight / 2 - r.height / 2;
+    window.scrollTo({ top: Math.max(0, r.top + window.pageYOffset - offset), behavior: 'smooth' });
+  }
+
+  function focusHighlight(cid) {
+    var els = Array.prototype.slice.call(root.querySelectorAll('[data-cid="' + cid + '"]'));
+    if (!els.length) { return; }
+    scrollToEl(els[0]);
+    flash(els, 'rv-flash');
+  }
+
+  function focusSidebarItem(cid) {
+    var item = listEl.querySelector('[data-item-cid="' + cid + '"]');
+    if (!item) { return; }
+    setOpen(true);
+    item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    flash([item], 'cl-flash');
+  }
+
+  // ---------- danh sách trong ngăn kéo ----------
+  function sortedComments() {
+    function order(c) {
+      if (!c.block_id) { return -1; }
+      var i = blockIndex[c.block_id];
+      return i === undefined ? 1e9 : i;
+    }
+    return comments.slice().sort(function (a, b) {
+      return (order(a) - order(b)) ||
+             ((a.anchor_offset || 0) - (b.anchor_offset || 0)) ||
+             String(a.created_at).localeCompare(String(b.created_at));
+    });
+  }
+
+  function renderSidebar() {
+    fab.textContent = 'Comment (' + comments.length + ')';
+    part(drawer, 'count').textContent = comments.length + ' comment';
+    listEl.textContent = '';
+    if (!comments.length) {
+      listEl.appendChild(el('div', 'cl-empty', 'Chưa có comment nào. Bôi đen một đoạn chữ để bắt đầu.'));
+      return;
+    }
+    sortedComments().forEach(function (c) {
+      var item = el('div', 'cl-item');
+      item.setAttribute('data-item-cid', c.id);
+      item.appendChild(el('div', 'cl-sec', c.block_id ? (c.section || '(Mở đầu)') : GENERAL_SECTION));
+      if (c.quote) { item.appendChild(el('div', 'cl-quote', '"' + truncate(c.quote, 140) + '"')); }
+      if (lost[c.id] === 'block') { item.appendChild(el('div', 'cl-lost', 'Không tìm lại được đúng đoạn chữ, đang đánh dấu cả khối.')); }
+      if (lost[c.id] === 'gone') { item.appendChild(el('div', 'cl-lost', 'Đoạn chữ này không còn trong trang (trang đã sửa sau khi comment).')); }
+      var body = el('div', 'cl-text', c.comment);
+      item.appendChild(body);
+
+      var actions = el('div', 'cl-actions');
+      var editBtn = el('button', 'cl-small', 'Sửa');
+      var delBtn = el('button', 'cl-small cl-danger', 'Xoá');
+      editBtn.type = 'button';
+      delBtn.type = 'button';
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      item.appendChild(actions);
+
+      item.addEventListener('click', function () { focusHighlight(c.id); });
+      delBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!window.confirm('Xoá comment này?')) { return; }
+        comments = comments.filter(function (x) { return x.id !== c.id; });
+        addDeleted([c.id]);
+        saveComments();
+        renderAll();
+      });
+      editBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        startInlineEdit(item, body, actions, c);
+      });
+      listEl.appendChild(item);
+    });
+  }
+
+  function startInlineEdit(item, body, actions, c) {
+    var ta = el('textarea');
+    ta.rows = 4;
+    ta.value = c.comment;
+    var row = el('div', 'cl-actions');
+    var ok = el('button', 'cl-small cl-primary', 'Lưu');
+    var cancel = el('button', 'cl-small', 'Huỷ');
+    ok.type = 'button';
+    cancel.type = 'button';
+    row.appendChild(ok);
+    row.appendChild(cancel);
+    item.replaceChild(ta, body);
+    item.replaceChild(row, actions);
+    ta.addEventListener('click', function (e) { e.stopPropagation(); });
+    ta.focus();
+    ok.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var text = ta.value.trim();
+      if (!text) { ta.focus(); return; }
+      c.comment = text;
+      saveComments();
+      renderSidebar();
+    });
+    cancel.addEventListener('click', function (e) { e.stopPropagation(); renderSidebar(); });
+  }
+
+  function renderAll() { applyHighlights(); renderSidebar(); }
+
+  function newId() { return 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+
+  function addComment(data, text) {
+    comments.push({
+      id: newId(),
+      block_id: data.block_id,
+      section: data.section,
+      quote: data.quote,
+      anchor_quote: data.anchor_quote,
+      anchor_offset: data.anchor_offset,
+      comment: text,
+      created_at: new Date().toISOString()
+    });
+    saveComments();
+    renderAll();
+  }
+
+  // ---------- bôi đen -> nút nổi -> hộp gõ ----------
+  function startElement(range) {
+    var n = range.startContainer;
+    if (n.nodeType === 1) { n = n.childNodes[range.startOffset] || n; }
+    return n.nodeType === 1 ? n : n.parentElement;
+  }
+
+  // Phần của vùng chọn nằm trong khối b, hoặc null nếu khối đó không có chữ nào được chọn.
+  function selectionInBlock(range, sel, b) {
+    if (!range.intersectsNode(b)) { return null; }
+    var sub = document.createRange();
+    sub.selectNodeContents(b);
+    if (range.compareBoundaryPoints(Range.START_TO_START, sub) > 0) {
+      sub.setStart(range.startContainer, range.startOffset);
+    }
+    if (range.compareBoundaryPoints(Range.END_TO_END, sub) < 0) {
+      sub.setEnd(range.endContainer, range.endOffset);
+    }
+    var text = sub.toString();
+    if (!squash(text)) { return null; }
+
+    var before = document.createRange();
+    before.selectNodeContents(b);
+    before.setEnd(sub.startContainer, sub.startOffset);
+
+    // Quote đầy đủ: dùng chữ trình duyệt đã chọn, trừ khi nó tràn ra ngoài vùng nội dung.
+    var inside = root.contains(range.startContainer) && root.contains(range.endContainer);
+    var full;
+    if (inside) { full = sel.toString(); }
+    else {
+      var clamp = range.cloneRange();
+      if (!root.contains(range.startContainer)) { clamp.setStart(root, 0); }
+      if (!root.contains(range.endContainer)) { clamp.setEnd(root, root.childNodes.length); }
+      full = clamp.toString();
+    }
+    full = full.replace(/\s+/g, ' ').trim();
+    if (!full) { return null; }
+
+    var rects = range.getClientRects();
+    var rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+    return {
+      block_id: b.getAttribute('data-block-id'),
+      section: b.getAttribute('data-section') || '',
+      quote: full,
+      anchor_quote: text.replace(/\s+/g, ' ').trim(),
+      anchor_offset: squash(before.toString()).length,
+      rect: rect
+    };
+  }
+
+  function captureSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) { return null; }
+    var range = sel.getRangeAt(0);
+    if (!range.intersectsNode(root)) { return null; }
+    var se = startElement(range);
+    if (se && se.closest && (se.closest('.cl-ui') || se.closest('svg'))) { return null; }
+
+    // Ưu tiên khối trong cùng chứa điểm bắt đầu vùng chọn (li trong li, p trong callout...).
+    var inner = se && se.closest ? se.closest('[data-block-id]') : null;
+    if (inner && root.contains(inner)) {
+      var hit = selectionInBlock(range, sel, inner);
+      if (hit) { return hit; }
+    }
+    for (var i = 0; i < blocks.length; i++) {
+      var found = selectionInBlock(range, sel, blocks[i]);
+      if (found) { return found; }
+    }
+    return null;
+  }
+
+  function placeNear(node, rect, width) {
+    var left = rect.right + window.pageXOffset - width / 2;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - width - 12;
+    left = Math.max(window.pageXOffset + 12, Math.min(left, maxLeft));
+    node.style.left = left + 'px';
+    node.style.top = (rect.bottom + window.pageYOffset + 8) + 'px';
+  }
+
+  function hideAddBtn() { addBtn.style.display = 'none'; }
+  function closePop() { pop.style.display = 'none'; popText.value = ''; pending = null; }
+
+  function onSelectionSettled() {
+    if (pop.style.display === 'block') { return; }
+    var cap = captureSelection();
+    if (!cap) { hideAddBtn(); return; }
+    pending = cap;
+    addBtn.style.display = 'block';
+    placeNear(addBtn, cap.rect, addBtn.offsetWidth || 130);
+  }
+
+  function onUi(e) { return e.target && e.target.closest && e.target.closest('.cl-ui'); }
+  document.addEventListener('mouseup', function (e) {
+    if (onUi(e)) { return; }
+    setTimeout(onSelectionSettled, 10);
+  });
+  document.addEventListener('touchend', function (e) {
+    if (onUi(e)) { return; }
+    setTimeout(onSelectionSettled, 50);
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.shiftKey || e.key === 'Shift') { setTimeout(onSelectionSettled, 10); }
+  });
+
+  // mousedown sẽ xoá vùng chọn trước khi click, nên chặn nó trên nút.
+  addBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  function openPop() {
+    if (!pending) { return; }
+    popQuote.textContent = '"' + truncate(pending.quote, 300) + '"';
+    pop.style.display = 'block';
+    placeNear(pop, pending.rect, pop.offsetWidth || 340);
+    hideAddBtn();
+    popText.focus();
+  }
+  addBtn.addEventListener('click', openPop);
+
+  // Phím tắt: Command+Return (Ctrl+Enter ngoài Mac) khi đang bôi đen thì mở thẳng hộp comment.
+  var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  document.addEventListener('keydown', function (e) {
+    var mod = IS_MAC ? e.metaKey : e.ctrlKey;
+    if (e.key !== 'Enter' || !mod || e.altKey || e.shiftKey || e.repeat) { return; }
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)) { return; }
+    if (pop.style.display === 'block') { return; }
+    var cap = captureSelection();
+    if (!cap) { return; }
+    pending = cap;
+    e.preventDefault();
+    openPop();
+  });
+
+  function savePop() {
+    var text = popText.value.trim();
+    if (!text) { popText.focus(); return; }
+    if (!pending) { closePop(); return; }
+    var data = pending;
+    closePop();
+    var sel = window.getSelection();
+    if (sel) { sel.removeAllRanges(); }
+    addComment(data, text);
+  }
+  part(pop, 'save').addEventListener('click', savePop);
+  part(pop, 'cancel').addEventListener('click', closePop);
+  popText.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); savePop(); }
+    if (e.key === 'Escape') { closePop(); }
+  });
+
+  // Bấm vào chỗ đã highlight thì mở ngăn kéo và chỉ tới comment tương ứng.
+  root.addEventListener('click', function (e) {
+    var sel = window.getSelection();
+    if (sel && !sel.isCollapsed) { return; }
+    var target = e.target.closest ? e.target.closest('[data-cid]') : null;
+    if (target) { focusSidebarItem(target.getAttribute('data-cid')); }
+  });
+
+  // ---------- comment chung ----------
+  part(drawer, 'generalSave').addEventListener('click', function () {
+    var ta = part(drawer, 'generalText');
+    var text = ta.value.trim();
+    if (!text) { ta.focus(); return; }
+    addComment({ block_id: null, section: GENERAL_SECTION, quote: '', anchor_quote: '', anchor_offset: 0 }, text);
+    ta.value = '';
+  });
+
+  // ---------- xuất ----------
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 6000);
+  }
+
+  function exportPayload() {
+    return {
+      kind: 'html',
+      doc_title: META.title,
+      source_path: META.source_path,
+      page_path: META.page_path,
+      repo_root_name: META.repo_root_name,
+      round: META.round,
+      built_at: META.built_at,
+      saved_at: new Date().toISOString(),
+      deleted_ids: deleted,
+      // anchor_* là thứ trang cần để đặt lại từng highlight.
+      comments: sortedComments().map(function (c) {
+        return { id: c.id, block_id: c.block_id, section: c.section, quote: c.quote,
+                 anchor_quote: c.anchor_quote, anchor_offset: c.anchor_offset,
+                 comment: c.comment, created_at: c.created_at };
+      })
+    };
+  }
+
+  function exportText() {
+    var lines = ['REVIEW COMMENTS: ' + META.title + ' (vòng ' + META.round + ')',
+                 'Nguồn: ' + META.source_path, ''];
+    sortedComments().forEach(function (c, i) {
+      lines.push((i + 1) + '. Mục: ' + (c.block_id ? (c.section || '(Mở đầu)') : GENERAL_SECTION));
+      if (c.quote) { lines.push('   Trích: "' + c.quote + '"'); }
+      lines.push('   Comment: ' + c.comment);
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+
+  part(drawer, 'download').addEventListener('click', function () {
+    if (!comments.length) { toast('Chưa có comment nào để tải.'); return; }
+    var name = META.comments_file;
+    var blob = new Blob([JSON.stringify(exportPayload(), null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast('Đã tải ' + name + ' vào thư mục Downloads. Giờ báo trợ lý AI: "đọc comment review".');
+  });
+
+  part(drawer, 'copy').addEventListener('click', function () {
+    if (!comments.length) { toast('Chưa có comment nào để copy.'); return; }
+    var text = exportText();
+    function done() { toast('Đã copy ' + comments.length + ' comment. Dán vào chat với trợ lý AI là xong.'); }
+    function manual() {
+      // Clipboard bị chặn: hiện chữ ra để copy tay.
+      copyFallback.style.display = 'block';
+      copyFallback.value = text;
+      copyFallback.focus();
+      copyFallback.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) { copyFallback.style.display = 'none'; done(); }
+      else { toast('Không copy tự động được. Chữ đã được bôi đen sẵn ở ô bên dưới, bấm Cmd/Ctrl + C.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, manual);
+    } else { manual(); }
+  });
+
+  // ---------- khởi động ----------
+  loadComments();
+  part(drawer, 'storage').hidden = storageOk || !!fileUrl;
+  renderAll();
+  if (fileUrl) { pullFromFile(takeImported()); }
+  else if (location.protocol === 'file:') { handOverToServer(); }
+  else { part(drawer, 'nofile').hidden = false; }
+})();
+</script>

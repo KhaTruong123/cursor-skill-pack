@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} - review vòng {{ROUND}}</title>
+<style>
+:root {
+  --bg: #f6f5f1; --paper: #ffffff; --ink: #1f2328; --muted: #667085; --line: #dcdfe4;
+  --accent: #0b6bcb; --accent-ink: #ffffff; --mark: #ffe58a; --mark-flash: #ffb020;
+  --code-bg: #eef0f3; --th-bg: #f1f3f6; --ok: #1a7f4b; --warn: #b25e09; --danger: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a; --paper: #1d2024; --ink: #e6e8eb; --muted: #9aa4b2; --line: #33383f;
+    --accent: #5aa9f5; --accent-ink: #0d1117; --mark: #6b5a12; --mark-flash: #b8860b;
+    --code-bg: #2a2e34; --th-bg: #262a30; --ok: #4ac288; --warn: #f0a44b; --danger: #ff7b72;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); padding: 6px 10px; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.small { font-size: 13px; padding: 2px 8px; }
+button.danger:hover { border-color: var(--danger); color: var(--danger); }
+textarea { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px; resize: vertical; }
+textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.rv-top { padding: 20px 24px 0; max-width: 1480px; margin: 0 auto; }
+.rv-top h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; }
+.rv-meta { color: var(--muted); font-size: 13px; }
+.rv-meta span + span::before { content: " | "; }
+.rv-help { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid var(--accent);
+  background: var(--paper); border-radius: 0 6px 6px 0; font-size: 14px; }
+.rv-warn { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid var(--warn);
+  background: var(--paper); font-size: 14px; color: var(--warn); }
+.rv-resolved { margin: 12px 0 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+.rv-resolved summary { cursor: pointer; font-weight: 600; }
+.rv-resolved ol { padding-left: 20px; margin: 10px 0 4px; }
+.rv-resolved li { margin-bottom: 12px; font-size: 14px; }
+.rv-resolved .q { color: var(--muted); font-style: italic; }
+.rv-resolved .lbl { font-weight: 600; }
+.rv-status { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 10px; border: 1px solid currentColor; margin-left: 6px; }
+.rv-status.done, .rv-status.answered { color: var(--ok); }
+.rv-status.needs-decision { color: var(--warn); }
+.rv-status.declined { color: var(--muted); }
+
+.rv-layout { display: grid; grid-template-columns: clamp(170px, 15vw, 200px) minmax(0, 820px) clamp(210px, 22vw, 340px); gap: 20px;
+  max-width: 1480px; margin: 0 auto; padding: 20px 24px 80px; align-items: start; }
+#doc { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px 36px; min-width: 0; }
+#doc h1 { font-size: 26px; line-height: 1.3; margin: 0 0 16px; }
+#doc h2 { font-size: 20px; margin: 32px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+#doc h3 { font-size: 17px; margin: 22px 0 8px; }
+#doc h4, #doc h5, #doc h6 { font-size: 15px; margin: 18px 0 6px; }
+#doc p { margin: 0 0 14px; }
+#doc ul, #doc ol { margin: 0 0 14px; padding-left: 26px; }
+#doc li { margin-bottom: 6px; }
+#doc li.lvl1 { margin-left: 22px; } #doc li.lvl2 { margin-left: 44px; }
+#doc blockquote { margin: 0 0 14px; padding: 6px 14px; border-left: 4px solid var(--line); color: var(--muted); }
+#doc code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; }
+#doc pre { background: var(--code-bg); padding: 12px; border-radius: 6px; overflow-x: auto; margin: 0 0 14px; }
+#doc pre code { background: none; padding: 0; }
+#doc hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+#doc a { color: var(--accent); }
+.table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 6px; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.55; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+  padding: 8px 10px; vertical-align: top; text-align: left; min-width: 110px; }
+.table-wrap th { background: var(--th-bg); font-weight: 600; }
+.table-wrap tr:last-child td { border-bottom: 0; }
+.table-wrap th:last-child, .table-wrap td:last-child { border-right: 0; }
+::selection { background: rgba(11, 107, 203, 0.28); }
+mark.rv-hl { background: var(--mark); color: inherit; border-radius: 2px; cursor: pointer; padding: 1px 0; }
+.rv-hl-block { box-shadow: inset 4px 0 0 var(--mark-flash); background: var(--mark); cursor: pointer; }
+mark.rv-hl.rv-flash, .rv-hl-block.rv-flash { background: var(--mark-flash); transition: background 0.2s; }
+
+/* Left navigation: one link per heading (h1-h3), built by script from #doc. */
+#rv-nav { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 10px; font-size: 13.5px; line-height: 1.4; }
+#rv-nav h2 { font-size: 13px; margin: 0 4px 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+#rv-nav-list { display: flex; flex-direction: column; gap: 2px; }
+#rv-nav a { display: block; padding: 5px 8px; border-radius: 5px; color: var(--ink); text-decoration: none;
+  border-left: 3px solid transparent; overflow-wrap: anywhere; }
+#rv-nav a:hover { background: var(--th-bg); }
+#rv-nav a.active { border-left-color: var(--accent); background: var(--th-bg); font-weight: 600; }
+#rv-nav a.lv3 { padding-left: 20px; font-size: 13px; color: var(--muted); }
+#rv-nav a.lv3.active { color: var(--ink); }
+#rv-nav .n { float: right; margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--accent-ink);
+  background: var(--accent); border-radius: 9px; padding: 0 6px; }
+
+#sidebar { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 14px; }
+#sidebar h2 { font-size: 15px; margin: 0 0 8px; }
+.rv-export { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+#rv-count { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+#rv-file-status { font-size: 13px; margin-bottom: 8px; padding: 6px 8px; border-radius: 6px; border: 1px solid currentColor; overflow-wrap: anywhere; }
+#rv-file-status.ok { color: var(--ok); }
+#rv-file-status.warn { color: var(--warn); }
+#rv-toast { display: none; margin: 8px 0; padding: 8px 10px; border-radius: 6px; font-size: 13px;
+  border: 1px solid var(--ok); color: var(--ok); }
+#rv-toast.show { display: block; }
+#rv-copy-fallback { display: none; margin: 8px 0; height: 140px; }
+.rv-general { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 10px 0; }
+.rv-general label { font-weight: 600; display: block; margin-bottom: 6px; }
+.rv-general button { margin-top: 6px; }
+.rv-item { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+.rv-item:hover, .rv-item.rv-flash { border-color: var(--accent); }
+.rv-item .sec { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.rv-item .quote { font-style: italic; color: var(--muted); border-left: 3px solid var(--mark-flash); padding-left: 8px; margin: 4px 0; }
+.rv-item .lost { font-size: 12px; color: var(--warn); }
+.rv-item .body { white-space: pre-wrap; word-wrap: break-word; }
+.rv-item .actions { margin-top: 6px; display: flex; gap: 6px; }
+.rv-empty { color: var(--muted); font-style: italic; }
+
+#rv-add-btn { position: absolute; z-index: 50; display: none; box-shadow: 0 2px 10px rgba(0,0,0,0.25); }
+#rv-pop { position: absolute; z-index: 60; display: none; width: 340px; max-width: calc(100vw - 24px);
+  background: var(--paper); border: 1px solid var(--accent); border-radius: 8px; padding: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3); font-size: 14px; }
+#rv-pop .quote { font-style: italic; color: var(--muted); max-height: 70px; overflow: auto; margin-bottom: 8px;
+  border-left: 3px solid var(--mark-flash); padding-left: 8px; }
+#rv-pop .row { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+#rv-pop .hint { color: var(--muted); font-size: 12px; margin-right: auto; align-self: center; }
+
+@media (max-width: 1000px) {
+  .rv-layout { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 60px; }
+  #rv-nav { position: static; max-height: none; }
+  #rv-nav-list { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  #rv-nav a, #rv-nav a.lv3 { padding: 3px 8px; border: 1px solid var(--line); }
+  #rv-nav a.active { border-color: var(--accent); }
+  #sidebar { position: static; max-height: none; }
+  #doc { padding: 20px 16px; }
+  .rv-top { padding: 16px 12px 0; }
+}
+@media print { #rv-nav, #sidebar, #rv-add-btn, #rv-pop, .rv-help { display: none !important; } .rv-layout { display: block; } }
+</style>
+</head>
+<body>
+<header class="rv-top">
+  <h1>{{TITLE}}</h1>
+  <div class="rv-meta"><span>File nguồn: {{SOURCE_NAME}}</span><span>Vòng review: {{ROUND}}</span><span>Tạo lúc: {{BUILT_AT}}</span></div>
+  <p class="rv-help"><strong>Cách review:</strong> bôi đen chữ bạn chưa hiểu hoặc chưa đồng ý, bấm <strong>Thêm comment</strong> (hoặc nhấn <strong>⌘ + Return</strong>), gõ ý của bạn rồi bấm <strong>Lưu</strong>. Mỗi lần lưu, sửa hoặc xoá, comment tự ghi vào file <code>{{COMMENTS_FILE}}</code> nằm cạnh trang này, nên mở lại bằng trình duyệt khác vẫn còn đủ. Xong thì báo trợ lý AI: <strong>đọc comment review</strong>.</p>
+  <div class="rv-warn" id="rv-nofile-warn" hidden>Comment đang chỉ nằm trong trình duyệt này, chưa ghi ra file. Nhắn trợ lý AI: <strong>bật server review</strong>, rồi tải lại trang. Nếu cần gấp thì bấm Tải file comment hoặc Copy ở cột bên phải.</div>
+  <div class="rv-warn" id="rv-storage-warn" hidden>Trình duyệt này không lưu được comment khi đóng trang. Hãy bấm Tải file comment hoặc Copy trước khi đóng.</div>
+  {{RESOLVED_PANEL}}
+</header>
+
+<div class="rv-layout">
+  <nav id="rv-nav" aria-label="Mục lục">
+    <h2>Mục lục</h2>
+    <div id="rv-nav-list"></div>
+  </nav>
+
+  <main id="doc">
+{{DOC_HTML}}
+  </main>
+
+  <aside id="sidebar" aria-label="Danh sách comment">
+    <h2>Comment của bạn</h2>
+    <div class="rv-export">
+      <button id="rv-download" type="button">Tải file comment (.json)</button>
+      <button id="rv-copy" type="button">Copy để dán vào chat</button>
+    </div>
+    <div id="rv-file-status" role="status" hidden></div>
+    <div id="rv-count">0 comment</div>
+    <div id="rv-toast" role="status"></div>
+    <textarea id="rv-copy-fallback" readonly></textarea>
+    <div class="rv-general">
+      <label for="rv-general-text">Comment chung cho cả tài liệu</label>
+      <textarea id="rv-general-text" rows="3" placeholder="Ví dụ: tài liệu dài quá, phần 4 khó hiểu..."></textarea>
+      <button id="rv-general-save" type="button">Thêm comment chung</button>
+    </div>
+    <div id="rv-list"></div>
+  </aside>
+</div>
+
+<button id="rv-add-btn" class="primary" type="button">Thêm comment (⌘↵)</button>
+<div id="rv-pop" role="dialog" aria-label="Thêm comment">
+  <div class="quote" id="rv-pop-quote"></div>
+  <textarea id="rv-pop-text" rows="4" placeholder="Bạn chưa hiểu gì, hoặc muốn sửa gì ở đoạn này?"></textarea>
+  <div class="row">
+    <span class="hint">Cmd/Ctrl + Enter để lưu</span>
+    <button id="rv-pop-cancel" type="button">Huỷ</button>
+    <button id="rv-pop-save" class="primary" type="button">Lưu</button>
+  </div>
+</div>
+
+<script type="application/json" id="review-meta">{{META_JSON}}</script>
+<script>
+(function () {
+  'use strict';
+
+  // ---------- setup ----------
+  var META = JSON.parse(document.getElementById('review-meta').textContent);
+  var KEY = 'doc-review:' + META.slug + ':round' + META.round;
+  var GENERAL_SECTION = '(Cả tài liệu)';
+  var docEl = document.getElementById('doc');
+  var listEl = document.getElementById('rv-list');
+  var addBtn = document.getElementById('rv-add-btn');
+  var pop = document.getElementById('rv-pop');
+  var popText = document.getElementById('rv-pop-text');
+  var popQuote = document.getElementById('rv-pop-quote');
+  var toastEl = document.getElementById('rv-toast');
+  var copyFallback = document.getElementById('rv-copy-fallback');
+
+  var blocks = Array.prototype.slice.call(docEl.querySelectorAll('[data-block-id]'));
+  var blockIndex = {};
+  blocks.forEach(function (b, i) { blockIndex[b.getAttribute('data-block-id')] = i; });
+
+  // Comment file beside the page. It is only reachable when the page is served by the
+  // local helper (review-comment-file-server.py); a page opened straight from disk
+  // hands itself over to the helper when it is running.
+  var SERVER = 'http://127.0.0.1:' + META.server_port;
+  var viaServer = /^https?:$/.test(location.protocol) && location.pathname === '/review';
+  var fileUrl = viaServer
+    ? '/comments?path=' + encodeURIComponent(new URLSearchParams(location.search).get('path') || '') + '&round=' + META.round
+    : null;
+  var fileStatusEl = document.getElementById('rv-file-status');
+  var dirty = false;   // changes not yet written to the comment file
+  var deleted = [];    // ids of deleted comments, so a merge never brings one back
+  var saving = false, saveAgain = false, retryTimer = null;
+
+  var comments = [];   // [{id, block_id, section, quote, anchor_quote, anchor_offset, comment, created_at}]
+  var lost = {};       // comment id -> true when its text could not be located any more
+  var pending = null;  // selection captured when the floating button was shown
+  var storageOk = true;
+  var toastTimer = null;
+
+  // ---------- storage (always guarded: file:// pages and private windows can throw) ----------
+  function loadComments() {
+    try {
+      localStorage.setItem(KEY + ':probe', '1');
+      localStorage.removeItem(KEY + ':probe');
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) { comments = parsed; }
+      }
+      dirty = localStorage.getItem(KEY + ':dirty') === '1';
+      var gone = JSON.parse(localStorage.getItem(KEY + ':deleted') || '[]');
+      if (Array.isArray(gone)) { deleted = gone; }
+    } catch (e) { storageOk = false; }
+  }
+  function saveLocal() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(comments));
+      localStorage.setItem(KEY + ':deleted', JSON.stringify(deleted));
+      storageOk = true;
+    } catch (e) { storageOk = false; }
+    // With the comment file in use, browser storage is only a spare copy.
+    document.getElementById('rv-storage-warn').hidden = storageOk || !!fileUrl;
+  }
+  function saveComments() {
+    saveLocal();
+    if (fileUrl) { setDirty(true); pushToFile(); }
+  }
+
+  // ---------- comment file ----------
+  function setDirty(v) {
+    dirty = v;
+    try {
+      if (v) { localStorage.setItem(KEY + ':dirty', '1'); }
+      else { localStorage.removeItem(KEY + ':dirty'); }
+    } catch (e) { /* storage blocked: the flag only matters across reloads */ }
+  }
+  function setFileStatus(kind, msg) {
+    fileStatusEl.className = kind;
+    fileStatusEl.textContent = msg;
+    fileStatusEl.hidden = false;
+  }
+  function clock() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  // Keep everything in `base`, add the comments from `extra` that it does not have yet.
+  // Deleted comments are never added back.
+  function union(base, extra) {
+    var seen = {};
+    base.forEach(function (c) { seen[c.id] = true; });
+    deleted.forEach(function (id) { seen[id] = true; });
+    return base.concat(extra.filter(function (c) { return c && c.id && !seen[c.id]; }));
+  }
+  function addDeleted(ids) {
+    (Array.isArray(ids) ? ids : []).forEach(function (id) {
+      if (deleted.indexOf(id) < 0) { deleted.push(id); }
+    });
+  }
+
+  function pushToFile() {
+    if (!fileUrl) { return; }
+    if (saving) { saveAgain = true; return; }
+    saving = true;
+    clearTimeout(retryTimer);
+    fetch(fileUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                     body: JSON.stringify(exportPayload()) })
+      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } })
+      .then(function () {
+        saving = false;
+        if (saveAgain) { saveAgain = false; pushToFile(); return; }
+        setDirty(false);
+        setFileStatus('ok', 'Đã lưu vào file ' + META.comments_file + ' lúc ' + clock() + '.');
+      })
+      .catch(function () {
+        saving = false; saveAgain = false;
+        setFileStatus('warn', 'Chưa ghi được ra file. Comment vẫn còn trong trình duyệt này, trang đang tự thử lại. Nếu vẫn lỗi, nhắn trợ lý AI: bật server review.');
+        retryTimer = setTimeout(pushToFile, 5000);
+      });
+  }
+
+  // The file is the truth. Two things are merged into it: changes this browser could
+  // not write earlier (dirty), and comments handed over from the page opened from disk.
+  function pullFromFile(extra) {
+    fetch(fileUrl, { cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 404) { return null; }
+        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        return r.json();
+      })
+      .then(function (data) {
+        var fromFile = data && Array.isArray(data.comments) ? data.comments : [];
+        addDeleted(data && data.deleted_ids);
+        var merged = dirty ? union(comments, fromFile) : fromFile;
+        var needsWrite = dirty;
+        if (extra && extra.length) {
+          var before = merged.length;
+          merged = union(merged, extra);
+          needsWrite = needsWrite || merged.length !== before;
+        }
+        comments = merged.filter(function (c) { return deleted.indexOf(c.id) < 0; });
+        saveLocal();
+        renderAll();
+        if (needsWrite) { setDirty(true); pushToFile(); }
+        else {
+          setFileStatus('ok', data ? 'Đã nạp ' + comments.length + ' comment từ file ' + META.comments_file + '.'
+                                   : 'Comment sẽ tự lưu vào file ' + META.comments_file + '.');
+        }
+      })
+      .catch(function () {
+        setFileStatus('warn', 'Chưa đọc được file comment, trang đang tự thử lại. Nếu vẫn lỗi, nhắn trợ lý AI: bật server review.');
+        retryTimer = setTimeout(function () { pullFromFile(extra); }, 5000);
+      });
+  }
+
+  // Comments carried over in the address (#import=...) by the page opened from disk.
+  function takeImported() {
+    if (location.hash.indexOf('#import=') !== 0) { return []; }
+    var list = [];
+    try { list = JSON.parse(decodeURIComponent(location.hash.slice(8))); } catch (e) { list = []; }
+    history.replaceState(null, '', location.pathname + location.search);
+    return Array.isArray(list) ? list : [];
+  }
+
+  // Opened from disk (file://): if the helper is running, reopen through it and take
+  // this browser's comments along. If not, say clearly that nothing reaches the file.
+  function handOverToServer() {
+    var noFile = function () { document.getElementById('rv-nofile-warn').hidden = false; };
+    var path = encodeURIComponent(decodeURIComponent(location.pathname));
+    var probe = document.createElement('script');
+    probe.src = SERVER + '/state.js?path=' + path + '&round=' + META.round + '&t=' + Date.now();
+    probe.onload = function () {
+      var state = window.__docReviewState;
+      if (!state) { noFile(); return; }   // helper is up but cannot serve this page
+      // Only comments the file has never seen travel along. They stay stored here
+      // until the file is seen to hold them, so a failed hand-over loses nothing.
+      var known = {};
+      state.ids.concat(state.deleted_ids).forEach(function (id) { known[id] = true; });
+      comments = comments.filter(function (c) { return !known[c.id]; });
+      saveLocal();
+      location.replace(SERVER + '/review?path=' + path +
+        (comments.length ? '#import=' + encodeURIComponent(JSON.stringify(comments)) : ''));
+    };
+    probe.onerror = noFile;
+    document.head.appendChild(probe);
+  }
+
+  // Coming back to the tab: pick up what another browser wrote in the meantime.
+  document.addEventListener('visibilitychange', function () {
+    if (!fileUrl || document.hidden || dirty || saving) { return; }
+    if (pop.style.display === 'block' || listEl.querySelector('textarea')) { return; }
+    pullFromFile();
+  });
+
+  // ---------- text helpers ----------
+  function squash(s) { return (s || '').replace(/\s+/g, ''); }
+  function truncate(s, n) { return s.length > n ? s.slice(0, n - 3) + '...' : s; }
+
+  // Index of a block's visible characters, ignoring whitespace, so a quote still
+  // matches when line breaks or inline tags sit in the middle of it.
+  function textIndex(block) {
+    var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+    var chars = [], map = [], node;
+    while ((node = walker.nextNode())) {
+      var t = node.nodeValue;
+      for (var i = 0; i < t.length; i++) {
+        if (!/\s/.test(t.charAt(i))) { chars.push(t.charAt(i)); map.push([node, i]); }
+      }
+    }
+    return { text: chars.join(''), map: map };
+  }
+
+  // ---------- highlights ----------
+  function clearHighlights() {
+    var marks = docEl.querySelectorAll('mark.rv-hl');
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i], parent = m.parentNode;
+      while (m.firstChild) { parent.insertBefore(m.firstChild, m); }
+      parent.removeChild(m);
+      parent.normalize();
+    }
+    var whole = docEl.querySelectorAll('.rv-hl-block');
+    for (var j = 0; j < whole.length; j++) {
+      whole[j].classList.remove('rv-hl-block');
+      whole[j].removeAttribute('data-cid');
+    }
+  }
+
+  function highlightIn(block, c) {
+    var needle = squash(c.anchor_quote || c.quote);
+    if (!needle) { return false; }
+    var idx = textIndex(block);
+    var at = -1;
+    if (typeof c.anchor_offset === 'number' &&
+        idx.text.substr(c.anchor_offset, needle.length) === needle) {
+      at = c.anchor_offset;
+    } else {
+      at = idx.text.indexOf(needle);
+    }
+    if (at < 0) { return false; }
+    // Group matched characters per text node, then wrap each group in its own <mark>.
+    var segs = [];
+    for (var i = at; i < at + needle.length; i++) {
+      var m = idx.map[i], last = segs[segs.length - 1];
+      if (last && last.node === m[0]) { last.to = m[1] + 1; }
+      else { segs.push({ node: m[0], from: m[1], to: m[1] + 1 }); }
+    }
+    segs.forEach(function (s) {
+      var r = document.createRange();
+      r.setStart(s.node, s.from);
+      r.setEnd(s.node, s.to);
+      var mark = document.createElement('mark');
+      mark.className = 'rv-hl';
+      mark.setAttribute('data-cid', c.id);
+      r.surroundContents(mark);
+    });
+    return true;
+  }
+
+  function applyHighlights() {
+    clearHighlights();
+    lost = {};
+    sortedComments().forEach(function (c) {
+      if (!c.block_id) { return; }
+      var block = blocks[blockIndex[c.block_id]];
+      if (block && highlightIn(block, c)) { return; }
+      // Quote not in its block any more: look for it anywhere in the document.
+      for (var i = 0; i < blocks.length; i++) {
+        if (blocks[i] !== block && highlightIn(blocks[i], c)) { return; }
+      }
+      // Last resort: mark the whole block so the comment keeps a visible anchor.
+      if (block) {
+        block.classList.add('rv-hl-block');
+        if (!block.getAttribute('data-cid')) { block.setAttribute('data-cid', c.id); }
+      }
+      lost[c.id] = true;
+    });
+  }
+
+  function flash(elements) {
+    elements.forEach(function (el) { el.classList.add('rv-flash'); });
+    setTimeout(function () {
+      elements.forEach(function (el) { el.classList.remove('rv-flash'); });
+    }, 1600);
+  }
+
+  function focusHighlight(cid) {
+    var els = Array.prototype.slice.call(docEl.querySelectorAll('[data-cid="' + cid + '"]'));
+    if (!els.length) { return; }
+    els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    flash(els);
+  }
+
+  function focusSidebarItem(cid) {
+    var item = listEl.querySelector('[data-item-cid="' + cid + '"]');
+    if (!item) { return; }
+    item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    flash([item]);
+  }
+
+  // ---------- sidebar ----------
+  function sortedComments() {
+    function order(c) {
+      if (!c.block_id) { return -1; }
+      var i = blockIndex[c.block_id];
+      return i === undefined ? 1e9 : i;
+    }
+    return comments.slice().sort(function (a, b) {
+      return (order(a) - order(b)) ||
+             ((a.anchor_offset || 0) - (b.anchor_offset || 0)) ||
+             String(a.created_at).localeCompare(String(b.created_at));
+    });
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+
+  function renderSidebar() {
+    document.getElementById('rv-count').textContent = comments.length + ' comment';
+    listEl.textContent = '';
+    if (!comments.length) {
+      listEl.appendChild(el('div', 'rv-empty', 'Chưa có comment nào. Bôi đen một đoạn chữ để bắt đầu.'));
+      return;
+    }
+    sortedComments().forEach(function (c) {
+      var item = el('div', 'rv-item');
+      item.setAttribute('data-item-cid', c.id);
+      item.appendChild(el('div', 'sec', c.section || GENERAL_SECTION));
+      if (c.quote) { item.appendChild(el('div', 'quote', '"' + truncate(c.quote, 140) + '"')); }
+      if (lost[c.id]) { item.appendChild(el('div', 'lost', 'Không tìm lại được đúng đoạn chữ, đang đánh dấu cả khối.')); }
+      var body = el('div', 'body', c.comment);
+      item.appendChild(body);
+
+      var actions = el('div', 'actions');
+      var editBtn = el('button', 'small', 'Sửa');
+      var delBtn = el('button', 'small danger', 'Xoá');
+      editBtn.type = 'button';
+      delBtn.type = 'button';
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      item.appendChild(actions);
+
+      item.addEventListener('click', function () { focusHighlight(c.id); });
+      delBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!window.confirm('Xoá comment này?')) { return; }
+        comments = comments.filter(function (x) { return x.id !== c.id; });
+        addDeleted([c.id]);
+        saveComments();
+        renderAll();
+      });
+      editBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        startInlineEdit(item, body, actions, c);
+      });
+      listEl.appendChild(item);
+    });
+  }
+
+  function startInlineEdit(item, body, actions, c) {
+    var ta = el('textarea');
+    ta.rows = 4;
+    ta.value = c.comment;
+    var row = el('div', 'actions');
+    var ok = el('button', 'small primary', 'Lưu');
+    var cancel = el('button', 'small', 'Huỷ');
+    ok.type = 'button';
+    cancel.type = 'button';
+    row.appendChild(ok);
+    row.appendChild(cancel);
+    item.replaceChild(ta, body);
+    item.replaceChild(row, actions);
+    ta.addEventListener('click', function (e) { e.stopPropagation(); });
+    ta.focus();
+    ok.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var text = ta.value.trim();
+      if (!text) { ta.focus(); return; }
+      c.comment = text;
+      saveComments();
+      renderSidebar();
+    });
+    cancel.addEventListener('click', function (e) { e.stopPropagation(); renderSidebar(); });
+  }
+
+  function renderAll() { applyHighlights(); renderSidebar(); }
+
+  function newId() { return 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+
+  function addComment(data, text) {
+    comments.push({
+      id: newId(),
+      block_id: data.block_id,
+      section: data.section,
+      quote: data.quote,
+      anchor_quote: data.anchor_quote,
+      anchor_offset: data.anchor_offset,
+      comment: text,
+      created_at: new Date().toISOString()
+    });
+    saveComments();
+    renderAll();
+  }
+
+  // ---------- selection -> floating button -> popover ----------
+  function captureSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) { return null; }
+    var range = sel.getRangeAt(0);
+    if (!range.intersectsNode(docEl)) { return null; }
+
+    // Anchor to the first block that holds a non-empty part of the selection.
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (!range.intersectsNode(b)) { continue; }
+      var sub = document.createRange();
+      sub.selectNodeContents(b);
+      if (range.compareBoundaryPoints(Range.START_TO_START, sub) > 0) {
+        sub.setStart(range.startContainer, range.startOffset);
+      }
+      if (range.compareBoundaryPoints(Range.END_TO_END, sub) < 0) {
+        sub.setEnd(range.endContainer, range.endOffset);
+      }
+      var part = sub.toString();
+      if (!squash(part)) { continue; }
+
+      var before = document.createRange();
+      before.selectNodeContents(b);
+      before.setEnd(sub.startContainer, sub.startOffset);
+
+      // Full quote: use the browser's selection text unless it leaks outside the document.
+      var inside = docEl.contains(range.startContainer) && docEl.contains(range.endContainer);
+      var full;
+      if (inside) { full = sel.toString(); }
+      else {
+        var clamp = range.cloneRange();
+        if (!docEl.contains(range.startContainer)) { clamp.setStart(docEl, 0); }
+        if (!docEl.contains(range.endContainer)) { clamp.setEnd(docEl, docEl.childNodes.length); }
+        full = clamp.toString();
+      }
+      full = full.replace(/\s+/g, ' ').trim();
+      if (!full) { return null; }
+
+      var rects = range.getClientRects();
+      var rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+      return {
+        block_id: b.getAttribute('data-block-id'),
+        section: b.getAttribute('data-section') || '',
+        quote: full,
+        anchor_quote: part.replace(/\s+/g, ' ').trim(),
+        anchor_offset: squash(before.toString()).length,
+        rect: rect
+      };
+    }
+    return null;
+  }
+
+  function placeNear(node, rect, width) {
+    var left = rect.right + window.pageXOffset - width / 2;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - width - 12;
+    left = Math.max(window.pageXOffset + 12, Math.min(left, maxLeft));
+    node.style.left = left + 'px';
+    node.style.top = (rect.bottom + window.pageYOffset + 8) + 'px';
+  }
+
+  function hideAddBtn() { addBtn.style.display = 'none'; }
+  function closePop() { pop.style.display = 'none'; popText.value = ''; pending = null; }
+
+  function onSelectionSettled() {
+    if (pop.style.display === 'block') { return; }
+    var cap = captureSelection();
+    if (!cap) { hideAddBtn(); return; }
+    pending = cap;
+    addBtn.style.display = 'block';
+    placeNear(addBtn, cap.rect, addBtn.offsetWidth || 130);
+  }
+
+  document.addEventListener('mouseup', function (e) {
+    if (addBtn.contains(e.target) || pop.contains(e.target)) { return; }
+    setTimeout(onSelectionSettled, 10);
+  });
+  document.addEventListener('touchend', function (e) {
+    if (addBtn.contains(e.target) || pop.contains(e.target)) { return; }
+    setTimeout(onSelectionSettled, 50);
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.shiftKey || e.key === 'Shift') { setTimeout(onSelectionSettled, 10); }
+  });
+
+  // mousedown would clear the selection before click fires, so block it on the button.
+  addBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  function openPop() {
+    if (!pending) { return; }
+    popQuote.textContent = '"' + truncate(pending.quote, 300) + '"';
+    pop.style.display = 'block';
+    placeNear(pop, pending.rect, pop.offsetWidth || 340);
+    hideAddBtn();
+    popText.focus();
+  }
+  addBtn.addEventListener('click', openPop);
+
+  // Phím tắt: Command+Return (Ctrl+Enter ngoài Mac) khi đang bôi đen thì mở thẳng hộp comment.
+  var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  document.addEventListener('keydown', function (e) {
+    var mod = IS_MAC ? e.metaKey : e.ctrlKey;
+    if (e.key !== 'Enter' || !mod || e.altKey || e.shiftKey || e.repeat) { return; }
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)) { return; }
+    if (pop.style.display === 'block') { return; }
+    var cap = captureSelection();
+    if (!cap) { return; }
+    pending = cap;
+    e.preventDefault();
+    openPop();
+  });
+
+  function savePop() {
+    var text = popText.value.trim();
+    if (!text) { popText.focus(); return; }
+    if (!pending) { closePop(); return; }
+    var data = pending;
+    closePop();
+    var sel = window.getSelection();
+    if (sel) { sel.removeAllRanges(); }
+    addComment(data, text);
+  }
+  document.getElementById('rv-pop-save').addEventListener('click', savePop);
+  document.getElementById('rv-pop-cancel').addEventListener('click', closePop);
+  popText.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); savePop(); }
+    if (e.key === 'Escape') { closePop(); }
+  });
+
+  // Clicking a highlight focuses its comment in the sidebar.
+  docEl.addEventListener('click', function (e) {
+    var sel = window.getSelection();
+    if (sel && !sel.isCollapsed) { return; }
+    var target = e.target.closest ? e.target.closest('[data-cid]') : null;
+    if (target) { focusSidebarItem(target.getAttribute('data-cid')); }
+  });
+
+  // ---------- general comment ----------
+  document.getElementById('rv-general-save').addEventListener('click', function () {
+    var ta = document.getElementById('rv-general-text');
+    var text = ta.value.trim();
+    if (!text) { ta.focus(); return; }
+    addComment({ block_id: null, section: GENERAL_SECTION, quote: '', anchor_quote: '', anchor_offset: 0 }, text);
+    ta.value = '';
+  });
+
+  // ---------- export ----------
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 6000);
+  }
+
+  function exportPayload() {
+    return {
+      doc_title: META.doc_title,
+      source_path: META.source_path,
+      repo_root_name: META.repo_root_name,
+      round: META.round,
+      built_at: META.built_at,
+      source_sha256: META.source_sha256,
+      saved_at: new Date().toISOString(),
+      deleted_ids: deleted,
+      // anchor_* are what the page needs to put each highlight back.
+      comments: sortedComments().map(function (c) {
+        return { id: c.id, block_id: c.block_id, section: c.section, quote: c.quote,
+                 anchor_quote: c.anchor_quote, anchor_offset: c.anchor_offset,
+                 comment: c.comment, created_at: c.created_at };
+      })
+    };
+  }
+
+  function exportText() {
+    var lines = ['REVIEW COMMENTS: ' + META.doc_title + ' (vòng ' + META.round + ')',
+                 'Nguồn: ' + META.source_path, ''];
+    sortedComments().forEach(function (c, i) {
+      lines.push((i + 1) + '. Mục: ' + (c.section || GENERAL_SECTION));
+      if (c.quote) { lines.push('   Trích: "' + c.quote + '"'); }
+      lines.push('   Comment: ' + c.comment);
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+
+  document.getElementById('rv-download').addEventListener('click', function () {
+    if (!comments.length) { toast('Chưa có comment nào để tải.'); return; }
+    var name = META.comments_file;
+    var blob = new Blob([JSON.stringify(exportPayload(), null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast('Đã tải ' + name + ' vào thư mục Downloads. Giờ báo trợ lý AI: "đọc comment review".');
+  });
+
+  document.getElementById('rv-copy').addEventListener('click', function () {
+    if (!comments.length) { toast('Chưa có comment nào để copy.'); return; }
+    var text = exportText();
+    function done() { toast('Đã copy ' + comments.length + ' comment. Dán vào chat với trợ lý AI là xong.'); }
+    function manual() {
+      // Clipboard blocked: show the text so it can be copied by hand.
+      copyFallback.style.display = 'block';
+      copyFallback.value = text;
+      copyFallback.focus();
+      copyFallback.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) { copyFallback.style.display = 'none'; done(); }
+      else { toast('Không copy tự động được. Chữ đã được bôi đen sẵn ở ô bên dưới, bấm Cmd/Ctrl + C.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, manual);
+    } else { manual(); }
+  });
+
+  // ---------- start ----------
+  loadComments();
+  document.getElementById('rv-storage-warn').hidden = storageOk || !!fileUrl;
+  renderAll();
+  if (fileUrl) { pullFromFile(takeImported()); }
+  else if (location.protocol === 'file:') { handOverToServer(); }
+  else { document.getElementById('rv-nofile-warn').hidden = false; }
+})();
+</script>
+<script>
+// Left navigation: built from the headings in #doc, highlights the section in view,
+// and shows how many comments each section has (counted from the highlights in the page).
+(function () {
+  'use strict';
+  var docEl = document.getElementById('doc');
+  var listEl = document.getElementById('rv-nav-list');
+  var navEl = document.getElementById('rv-nav');
+  if (!docEl || !listEl) { return; }
+  var heads = Array.prototype.slice.call(docEl.querySelectorAll('h1, h2, h3'));
+  if (heads.length < 2) { navEl.hidden = true; return; }
+  var links = heads.map(function (h) {
+    var a = document.createElement('a');
+    a.href = '#';
+    a.className = h.tagName === 'H3' ? 'lv3' : 'lv2';
+    a.appendChild(document.createTextNode(h.textContent));
+    var n = document.createElement('span');
+    n.className = 'n'; n.hidden = true;
+    a.appendChild(n);
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    listEl.appendChild(a);
+    return a;
+  });
+
+  function setActive() {
+    var idx = 0;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= 120) { idx = i; } else { break; }
+    }
+    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+  }
+
+  // A heading owns every block after it until the next heading in the nav.
+  function countComments() {
+    var counts = heads.map(function () { return {}; });
+    var marked = docEl.querySelectorAll('[data-cid]');
+    Array.prototype.forEach.call(marked, function (el) {
+      var owner = -1;
+      for (var i = 0; i < heads.length; i++) {
+        var pos = heads[i].compareDocumentPosition(el);
+        if (heads[i] === el || heads[i].contains(el) || (pos & Node.DOCUMENT_POSITION_FOLLOWING)) { owner = i; } else { break; }
+      }
+      if (owner >= 0) { counts[owner][el.getAttribute('data-cid')] = true; }
+    });
+    links.forEach(function (a, i) {
+      var k = Object.keys(counts[i]).length;
+      var badge = a.querySelector('.n');
+      badge.hidden = k === 0;
+      badge.textContent = String(k);
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () { setActive(); ticking = false; });
+  }, { passive: true });
+  new MutationObserver(countComments).observe(docEl, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-cid'] });
+  setActive();
+  countComments();
+})();
+</script>
+</body>
+</html>

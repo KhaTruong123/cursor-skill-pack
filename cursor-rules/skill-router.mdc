@@ -44,6 +44,7 @@ was cloned, or `~/.cursor/skills/` when the role folders were copied. If a path 
 | An A/B test design | `ak-ab-test-setup` | `po-pm/ak-ab-test-setup/SKILL.md` |
 | An HTML page, report, explainer or one-pager | `html-page-style` | `design/html-page-style/SKILL.md` |
 | A table of contents added to an HTML page | `html-toc-nav` | `design/html-toc-nav/SKILL.md` |
+| A markdown document turned into a review page people comment on, or "đọc comment review" | `doc-review-html` | `design/doc-review-html/SKILL.md` |
 | Any diagram, flow or process drawing (the default for diagrams): hand-drawn, editable in Excalidraw, shown in an HTML page | `excalidraw-diagram` | `design/excalidraw-diagram/SKILL.md` |
 | A diagram inside Markdown or Confluence (flowchart, sequence, state, ER, Gantt, journey) | `ak-mermaidjs-v11` | `solution-design/ak-mermaidjs-v11/SKILL.md` |
 | An architecture sketch as a `.excalidraw` file, with no HTML page | `ak-excalidraw` | `solution-design/ak-excalidraw/SKILL.md` |
