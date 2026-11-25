@@ -55,6 +55,7 @@ was cloned, or `~/.cursor/skills/` when the role folders were copied. If a path 
 | A recap of finished work for stakeholders: what changed, decisions, what is left | `ak-sumup` | `common/ak-sumup/SKILL.md` |
 | Progress or a status report from Markdown plan files | `ak-project-management` | `po-pm/ak-project-management/SKILL.md` |
 | A handoff note so a new chat can continue | `ak-handoff` | `common/ak-handoff/SKILL.md` |
+| To continue a piece of work, know where it stands, what to do today, save progress, or log news, a deadline or this week's focus ("làm tiếp X", "X đang ở đâu", "hôm nay làm gì", "pause", "nhắc tôi") | `keodrive-mini` | `common/keodrive-mini/SKILL.md` |
 | To know which skill fits | `ak-help` | `common/ak-help/SKILL.md` |
 | A screen reviewed against UX rules, or styles, colors and fonts picked | `ak-ui-ux-pro-max` | `design/ak-ui-ux-pro-max/SKILL.md` |
 | Design tokens and component specs | `ak-design-system` | `design/ak-design-system/SKILL.md` |
@@ -66,6 +67,7 @@ When two rows fit, prefer the more specific one:
 - A diagram with no format named: `excalidraw-diagram`. Use `ak-mermaidjs-v11` only when the user asks for Mermaid,
   Markdown or Confluence.
 - Comparing solutions with sources: `ak-research`. A quick opinion on one design question: `ak-ask`.
+- Status of the user's own open work, or "làm tiếp X": `keodrive-mini`. Status from Markdown plan files of a project: `ak-project-management`.
 - User stories for a new feature: `ak-brainstorm`. Splitting agreed work into phases: `ak-plan`.
 
 The user may write in Vietnamese or English. Match by meaning, not by exact words.

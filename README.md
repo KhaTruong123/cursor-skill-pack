@@ -1,6 +1,6 @@
 # Cursor skill pack
 
-Private, personal skill pack for Business Analyst, Product Owner, Project Manager, Designer and Solution Design work
+Personal skill pack for Business Analyst, Product Owner, Project Manager, Designer and Solution Design work
 in Cursor. Mostly text. The exceptions: `ak-tech-graph`, `html-toc-nav` and `excalidraw-diagram` each keep one
 optional Python script, and `doc-review-html` needs its Python scripts that uses only the standard library, and the three HTML page skills ship small HTML snippets with
 inline CSS and JavaScript that run inside the pages they produce (see `INSTALL.md`). Install steps are in `INSTALL.md`.
@@ -74,6 +74,7 @@ To have Cursor pick the right skill by itself, turn on the rule `cursor-rules/sk
 | `ak-sumup` | `common/` | A piece of work is done and you want a recap for stakeholders: what changed, decisions, how it works, what is left. |
 | `ak-project-management` | `po-pm/` | You keep plans as Markdown files and want progress, status reports or a checklist synced. |
 | `ak-handoff` | `common/` | You want a handoff note so a new chat can continue the work. |
+| `keodrive-mini` | `common/` | You want one ledger of your open work, so any new chat can say where a piece of work stands, who it waits on, what to do today, and save progress. The ledger lives in `~/keodrive-mini/`, outside this pack. |
 | `ak-help` | `common/` | You are not sure which skill fits a task. |
 
 ## Design (mainly for designers)

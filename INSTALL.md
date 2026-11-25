@@ -10,7 +10,7 @@ this whole repo, or only the role folders you want, under that folder.
 
 Create the folder if it does not exist yet.
 
-Before you start: this repo is private. Check with IT that you may download it on the work laptop, and check the
+Before you start: check with IT that you may download it on the work laptop, and check the
 AgentKit terms (see `LICENSE-NOTICE.md`).
 
 ## Option A: git clone (easy to update)
@@ -214,3 +214,13 @@ pbcopy < ~/.cursor/skills/cursor-skill-pack/cursor-rules/kelvin-plain.md
 ```
 
 When the file changes after a `git pull`, paste it again. Cursor does not reload User Rules from a file.
+
+## Work ledger (keodrive-mini)
+
+Nothing to install beyond the pack. In a Cursor chat, say "hôm nay làm gì" or "ghi việc mới: ...". On first use the
+skill creates `~/keodrive-mini/ledger/` and `~/keodrive-mini/priorities.md`. Your work notes stay in that folder, outside
+the pack, so a `git pull` of the pack never touches them. Test it by hand:
+
+```bash
+/usr/bin/python3 -I ~/.cursor/skills/cursor-skill-pack/common/keodrive-mini/scripts/keodrive-mini.py init
+```
