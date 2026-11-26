@@ -9,6 +9,12 @@ description: "A small work ledger that keeps every open piece of work in one fol
 
 One ledger of the user's open work. The user never has to find an old chat: they open a new chat and say what they want to continue.
 
+This skill has two jobs only:
+- **Ledger:** record each piece of work, where it stands, who it waits on and the next step.
+- **Coordinator:** when the user wants the work done, pick the skill that does it (from `cursor-rules/skill-router.md`) and hand the ledger item to that skill.
+
+It never does the work itself: no drafting, research, analysis, plans or pages inside this skill.
+
 ## Setup facts
 
 - `SCRIPT` = `scripts/keodrive-mini.py` next to this `SKILL.md`. Find the real path first (for example `~/.cursor/skills/cursor-skill-pack/common/keodrive-mini/scripts/keodrive-mini.py`).
@@ -43,12 +49,12 @@ Commands:
    - **Đợi ai:** the person, and since when.
    - **Làm gì tiếp:** the user's own step first, then other people's.
    - **Rủi ro:** only if there is one.
-   Then offer to continue the work in this chat.
+   Then name the skill that would do the next step, in one line, and offer to hand it over.
 4. Write back what you learned: `status`, `waiting_on`, `next`, `last_touched`, "Đang ở đâu", and one "Lịch sử" line.
 
 ## 2. News about an item (a pasted mail, meeting notes, a reply)
 
-It is section 1, not a new item. Find the item first, read the news, answer in the section 1 shape, then write back. Do every step that needs no decision without asking. Ask only what the user alone can decide, all in one message, each question with a default.
+It is section 1, not a new item. Find the item first, read the news, answer in the section 1 shape, then write back. Record only what changed (status, who it waits on, next step, dates). If the news calls for work (a reply, a prep note, an analysis), do not do it here: name the skill and hand it over, as in section 8.
 
 ## 3. "Hôm nay làm gì", "status", "còn gì dở"
 
@@ -72,10 +78,17 @@ Write it under `## Tuần này` in `~/keodrive-mini/priorities.md`, with the mat
 
 "Xong X", "bỏ X": set `status: done` or `dropped`, rewrite `next` to "Không còn việc.", add a "Lịch sử" line. "Ngủ X": `status: sleeping`.
 
+## 8. Hand-off: the user says "làm đi", "làm tiếp" or asks for the work itself
+
+1. Pick ONE skill from `cursor-rules/skill-router.md` that fits the next step. If none fits, say so and work without a skill.
+2. Say in one line: which skill, and which ledger item it works on.
+3. Open that skill's `SKILL.md` and follow it, with the ledger item (its "Đang ở đâu", `next` and `sources`) as the context.
+4. When that skill finishes, come back to the ledger: write the result path into `sources`, update `next`, `status`, `last_touched`, and add a "Lịch sử" line.
+
 ## Rules
 
 - Reply in the user's language. Plain words, short sentences, conclusion first.
 - Never use the long dashes "—" or "–" in replies or in ledger files.
 - Change only files inside `~/keodrive-mini/`. Never edit the skill pack from this skill.
 - Never put passwords, keys, tokens or customer personal data into the ledger. Write "see <system> ticket 123" instead.
-- If the work needs another skill (a plan, a review page, a diagram), use that skill and keep the ledger item as context. Write the result path into `sources`.
+- Work on an item always goes through section 8. This skill only reads and writes the ledger and chooses who does the work.

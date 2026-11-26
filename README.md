@@ -74,7 +74,7 @@ To have Cursor pick the right skill by itself, turn on the rule `cursor-rules/sk
 | `ak-sumup` | `common/` | A piece of work is done and you want a recap for stakeholders: what changed, decisions, how it works, what is left. |
 | `ak-project-management` | `po-pm/` | You keep plans as Markdown files and want progress, status reports or a checklist synced. |
 | `ak-handoff` | `common/` | You want a handoff note so a new chat can continue the work. |
-| `keodrive-mini` | `common/` | You want one ledger of your open work, so any new chat can say where a piece of work stands, who it waits on, what to do today, and save progress. The ledger lives in `~/keodrive-mini/`, outside this pack. |
+| `keodrive-mini` | `common/` | You want one ledger of your open work and a coordinator: any new chat can say where a piece of work stands, who it waits on and what to do today, then hand the next step to the right skill. It never does the work itself. The ledger lives in `~/keodrive-mini/`, outside this pack. |
 | `ak-help` | `common/` | You are not sure which skill fits a task. |
 
 ## Design (mainly for designers)
