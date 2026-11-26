@@ -14,7 +14,7 @@ Pages in this style look like a clean product page: light grey background, bold 
 1. Copy `assets/page-template.html` (next to this file) to the target path. Do not retype the CSS. Keep the `<style>` block and the mục lục block at the end exactly as they are.
 2. Replace the `<title>`, the `<h1>`, the `.sub` line and the sample sections with the real content.
 3. Language follows the user's request. English page: set `<html lang="en">` (the nav title then says "Contents"). Vietnamese page: keep `lang="vi"`.
-4. If the page explains a flow, layers, who-does-what or before/after, add a diagram with the `excalidraw-diagram` skill.
+4. If the page explains a flow, layers, who-does-what or before/after, add a diagram with the `hand-diagram` skill (or `excalidraw-diagram` when the user wants to edit it in Excalidraw).
 5. Open the file in a browser (`open path/to/page.html` on macOS) and check: sections show in the nav on the left, nothing runs off the right edge at phone width, dark mode reads well.
 
 ## Writing rules

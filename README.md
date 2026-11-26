@@ -1,8 +1,8 @@
 # Cursor skill pack
 
 Personal skill pack for Business Analyst, Product Owner, Project Manager, Designer and Solution Design work
-in Cursor. Mostly text. The exceptions: `ak-tech-graph`, `html-toc-nav` and `excalidraw-diagram` each keep one
-optional Python script, and `doc-review-html` needs its Python scripts that uses only the standard library, and the three HTML page skills ship small HTML snippets with
+in Cursor. Mostly text. The exceptions: `ak-tech-graph`, `html-toc-nav`, `excalidraw-diagram` and `hand-diagram` each keep
+optional Python scripts, and `doc-review-html` needs its Python scripts that uses only the standard library, and the three HTML page skills ship small HTML snippets with
 inline CSS and JavaScript that run inside the pages they produce (see `INSTALL.md`). Install steps are in `INSTALL.md`.
 Authors and licenses are in `LICENSE-NOTICE.md`.
 
@@ -59,7 +59,8 @@ To have Cursor pick the right skill by itself, turn on the rule `cursor-rules/sk
 | `html-page-style` | `design/` | You want a report, explainer or one-pager as a single-file HTML page in the artifact look (grey page, display headings, tables in a white card) that works with no network. |
 | `html-toc-nav` | `design/` | An HTML page has 3 or more sections and needs a table of contents. |
 | `doc-review-html` | `design/` | You wrote a document in markdown and want a review page where readers select text and leave comments, then have the assistant fix the source from those comments, round by round. |
-| `excalidraw-diagram` | `design/` | You want a hand-drawn diagram that opens and stays editable in Excalidraw, also shown inside an HTML page. Use this instead of Mermaid in HTML pages. |
+| `hand-diagram` | `design/` | You want a hand-drawn diagram inside an HTML page: flow, layers, before/after, swimlane. Plain SVG with six ready patterns, works offline. The default for diagrams in HTML pages, instead of Mermaid. |
+| `excalidraw-diagram` | `design/` | You want a hand-drawn diagram that opens and stays editable in Excalidraw, also shown inside an HTML page. |
 | `ak-mermaidjs-v11` | `solution-design/` | You want a diagram inside Markdown or Confluence: flowchart, sequence, state, ER, Gantt, user journey. |
 | `ak-excalidraw` | `solution-design/` | You want an architecture or flow sketch as a `.excalidraw` file. |
 | `ak-tech-graph` | `solution-design/` | You want a polished SVG technical diagram for a document. |

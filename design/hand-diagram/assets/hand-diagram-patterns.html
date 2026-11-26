@@ -1,0 +1,82 @@
+<!-- Six patterns. Copy one <figure class="hd">, change the labels and coordinates. Every figure needs the kit (hand-diagram-kit.html) pasted once on the page. The examples use a made-up refund feature; replace all of it. -->
+
+<!-- P1 FLOW: one flow, left to right. Use when the question is "what passes through whom". Arrow labels sit in the 80px gap between two boxes. A dashed curve = a parallel path. -->
+<figure class="hd"><div class="hd-scroll"><svg viewBox="0 0 860 220" role="img" aria-label="Customer asks for a refund, the portal checks it, the bank pays it back">
+<rect x="20" y="60" width="140" height="70" rx="8" class="hd-box"/><text x="90" y="90" text-anchor="middle">Customer</text><text x="90" y="112" text-anchor="middle" class="hd-small">wants money back</text>
+<rect x="240" y="60" width="160" height="70" rx="8" class="hd-box hd-blue"/><text x="320" y="90" text-anchor="middle">Merchant</text><text x="320" y="112" text-anchor="middle" class="hd-mono">refund_id</text>
+<rect x="480" y="50" width="180" height="90" rx="8" class="hd-box hd-green"/><text x="570" y="80" text-anchor="middle">Portal</text><text x="570" y="101" text-anchor="middle" class="hd-small">limit check,</text><text x="570" y="122" text-anchor="middle" class="hd-small">approval, audit</text>
+<rect x="740" y="60" width="100" height="70" rx="8" class="hd-box"/><text x="790" y="90" text-anchor="middle">Bank</text><text x="790" y="112" text-anchor="middle" class="hd-small">pays back</text>
+<path d="M160 95 L238 95" class="hd-line" marker-end="url(#hd-ar)"/><text x="199" y="86" text-anchor="middle" class="hd-small">request</text>
+<path d="M400 95 L478 95" class="hd-line" marker-end="url(#hd-ar)"/><text x="439" y="86" text-anchor="middle" class="hd-small">API call</text>
+<path d="M660 95 L738 95" class="hd-line" marker-end="url(#hd-ar)"/><text x="699" y="86" text-anchor="middle" class="hd-small">file</text>
+<path d="M90 130 C 90 190, 570 190, 570 142" class="hd-dash" marker-end="url(#hd-ar)"/><text x="330" y="205" text-anchor="middle" class="hd-note">Disputes skip the merchant and go straight to the portal</text>
+</svg></div><figcaption>The merchant starts a refund, the portal decides, the bank only pays.</figcaption></figure>
+
+<!-- P2 LAYER STACK: layers top to bottom, color = who owns the layer. Use when the question is "which part is ours, which part already exists". Arrow labels sit on the right. -->
+<figure class="hd"><div class="hd-scroll"><svg viewBox="0 0 860 330" role="img" aria-label="Card scheme rule, vendor gateway, our refund service, core banking">
+<rect x="260" y="20" width="340" height="56" rx="28" class="hd-box hd-yellow"/><text x="430" y="46" text-anchor="middle">Card scheme rule</text><text x="430" y="66" text-anchor="middle" class="hd-small">a document, not software</text>
+<rect x="260" y="100" width="340" height="56" rx="8" class="hd-box hd-blue"/><text x="430" y="126" text-anchor="middle">Payment gateway</text><text x="430" y="146" text-anchor="middle" class="hd-small">vendor code, we configure it</text>
+<rect x="260" y="180" width="340" height="56" rx="8" class="hd-box hd-green"/><text x="430" y="206" text-anchor="middle">Refund service</text><text x="430" y="226" text-anchor="middle" class="hd-small">the only part we write</text>
+<rect x="260" y="260" width="340" height="56" rx="8" class="hd-box"/><text x="430" y="286" text-anchor="middle">Core banking</text><text x="430" y="306" text-anchor="middle" class="hd-small">accounts, ledger, payouts</text>
+<path d="M430 76 L430 98" class="hd-line" marker-end="url(#hd-ar)"/><text x="445" y="92" class="hd-note">implements</text>
+<path d="M430 156 L430 178" class="hd-line" marker-end="url(#hd-ar)"/><text x="445" y="172" class="hd-note">callback</text>
+<path d="M430 236 L430 258" class="hd-line" marker-end="url(#hd-ar)"/><text x="445" y="252" class="hd-note">API call</text>
+<text x="20" y="132" class="hd-note">Without this layer:</text><text x="20" y="152" class="hd-note">we build every endpoint</text>
+<text x="20" y="212" class="hd-note">Without this layer:</text><text x="20" y="232" class="hd-note">no refund rules</text>
+</svg></div><figcaption>Only the green layer is code we write ourselves.</figcaption></figure>
+
+<!-- P3 TWO PATHS: compare A and B in the same frame, only the changed box gets the red outline. Use for "before/after", "today/proposed". -->
+<figure class="hd"><div class="hd-scroll"><svg viewBox="0 0 860 260" role="img" aria-label="Two refund paths that differ only in the middle box">
+<text x="20" y="28" class="hd-title">A. Today</text>
+<rect x="20" y="42" width="110" height="56" rx="8" class="hd-box"/><text x="75" y="76" text-anchor="middle">Merchant</text>
+<path d="M130 70 L198 70" class="hd-line" marker-end="url(#hd-ar)"/>
+<rect x="200" y="42" width="160" height="56" rx="8" class="hd-box hd-blue"/><text x="280" y="66" text-anchor="middle">Call centre</text><text x="280" y="86" text-anchor="middle" class="hd-small">types it in by hand</text>
+<path d="M360 70 L428 70" class="hd-line" marker-end="url(#hd-ar)"/>
+<rect x="430" y="42" width="120" height="56" rx="8" class="hd-box hd-green"/><text x="490" y="76" text-anchor="middle">Back office</text>
+<text x="570" y="66" class="hd-note">Takes 2 to 3 days.</text><text x="570" y="86" class="hd-note">Merchant cannot see status.</text>
+<path d="M20 125 L840 125" class="hd-dash"/>
+<text x="20" y="160" class="hd-title">B. Proposed</text>
+<rect x="20" y="174" width="110" height="56" rx="8" class="hd-box"/><text x="75" y="208" text-anchor="middle">Merchant</text>
+<path d="M130 202 L198 202" class="hd-line" marker-end="url(#hd-ar)"/>
+<rect x="200" y="174" width="160" height="56" rx="8" class="hd-box hd-red"/><text x="280" y="198" text-anchor="middle">Portal form</text><text x="280" y="218" text-anchor="middle" class="hd-small">self-service</text>
+<path d="M360 202 L428 202" class="hd-line" marker-end="url(#hd-ar)"/>
+<rect x="430" y="174" width="120" height="56" rx="8" class="hd-box hd-green"/><text x="490" y="208" text-anchor="middle">Back office</text>
+<text x="570" y="198" class="hd-note">Same day.</text><text x="570" y="218" class="hd-note">Merchant sees status online.</text>
+</svg></div><figcaption>Both paths are the same except the red box: who enters the refund.</figcaption></figure>
+
+<!-- P4 SWIMLANE: one vertical lane per party, numbered steps going down. Use when the question is "who does which step, in what order". About 8 steps at most. -->
+<figure class="hd"><div class="hd-scroll"><svg viewBox="0 0 860 410" role="img" aria-label="Six steps of one refund across three parties">
+<rect x="20" y="20" width="200" height="34" rx="6" class="hd-box"/><text x="120" y="43" text-anchor="middle">Merchant</text>
+<rect x="330" y="20" width="200" height="34" rx="6" class="hd-box hd-green"/><text x="430" y="43" text-anchor="middle">Portal</text>
+<rect x="640" y="20" width="200" height="34" rx="6" class="hd-box hd-blue"/><text x="740" y="43" text-anchor="middle">Bank</text>
+<path d="M120 54 L120 400" class="hd-dash"/><path d="M430 54 L430 400" class="hd-dash"/><path d="M740 54 L740 400" class="hd-dash"/>
+<rect x="30" y="76" width="180" height="40" rx="6" class="hd-box"/><text x="120" y="101" text-anchor="middle" class="hd-small">1. pick a payment</text>
+<path d="M210 96 L428 96" class="hd-line" marker-end="url(#hd-ar)"/><text x="320" y="88" text-anchor="middle" class="hd-note">refund request</text>
+<rect x="340" y="136" width="180" height="40" rx="6" class="hd-box hd-green"/><text x="430" y="161" text-anchor="middle" class="hd-small">2. check limit, rules</text>
+<path d="M340 156 L122 156" class="hd-line" marker-end="url(#hd-ar)"/><text x="231" y="148" text-anchor="middle" class="hd-note">needs approval</text>
+<rect x="30" y="196" width="180" height="40" rx="6" class="hd-box"/><text x="120" y="221" text-anchor="middle" class="hd-small">3. manager approves</text>
+<path d="M210 216 L428 216" class="hd-line" marker-end="url(#hd-ar)"/><text x="320" y="208" text-anchor="middle" class="hd-note">approved</text>
+<rect x="340" y="256" width="180" height="40" rx="6" class="hd-box hd-green"/><text x="430" y="281" text-anchor="middle" class="hd-small">4. write audit log</text>
+<path d="M520 276 L738 276" class="hd-line" marker-end="url(#hd-ar)"/><text x="629" y="268" text-anchor="middle" class="hd-note">payout order</text>
+<rect x="650" y="316" width="180" height="40" rx="6" class="hd-box hd-blue"/><text x="740" y="341" text-anchor="middle" class="hd-small">5. pay the customer</text>
+<path d="M428 386 L122 386" class="hd-line" marker-end="url(#hd-ar)"/><text x="275" y="378" text-anchor="middle" class="hd-note">6. status: done</text>
+</svg></div><figcaption>The merchant does steps 1 and 3. The portal and the bank do the rest.</figcaption></figure>
+
+<!-- P5 TWO DOORS, ONE ROOM: two ways into the same thing. Use when one product has two entry channels. -->
+<figure class="hd"><div class="hd-scroll"><svg viewBox="0 0 860 230" role="img" aria-label="Web portal and API both open the same refund flow">
+<rect x="20" y="30" width="220" height="70" rx="8" class="hd-box hd-blue"/><text x="130" y="56" text-anchor="middle">Door 1: web portal</text><text x="130" y="78" text-anchor="middle" class="hd-mono">staff login</text>
+<rect x="20" y="130" width="220" height="70" rx="8" class="hd-box"/><text x="130" y="156" text-anchor="middle">Door 2: API</text><text x="130" y="178" text-anchor="middle" class="hd-mono">client_secret</text>
+<path d="M240 65 C 270 65, 270 100, 298 100" class="hd-line" marker-end="url(#hd-ar)"/>
+<path d="M240 165 C 270 165, 270 130, 298 130" class="hd-line" marker-end="url(#hd-ar)"/>
+<rect x="300" y="70" width="260" height="90" rx="8" class="hd-box hd-green"/><text x="430" y="100" text-anchor="middle" class="hd-title">Refund flow</text><text x="430" y="124" text-anchor="middle" class="hd-small">limits, approval, audit, payout</text><text x="430" y="144" text-anchor="middle" class="hd-small">one set of rules</text>
+<text x="580" y="70" class="hd-note">Door 1: knows which person.</text><text x="580" y="94" class="hd-note">Door 2: knows which system.</text><text x="580" y="118" class="hd-note">Same rules for both.</text>
+</svg></div><figcaption>The API is a second door into the flow the portal already has.</figcaption></figure>
+
+<!-- P6 CASES INTO ONE RULE: a few parallel cases, all feeding one shared conclusion below. Red for the bad case. -->
+<figure class="hd"><div class="hd-scroll"><svg viewBox="0 0 860 280" role="img" aria-label="Three refund sizes, one approval rule">
+<rect x="20" y="30" width="250" height="100" rx="8" class="hd-box hd-green"/><text x="145" y="58" text-anchor="middle">Small refund</text><text x="145" y="82" text-anchor="middle" class="hd-mono">amount &lt; 100</text><text x="145" y="106" text-anchor="middle" class="hd-small">auto approved</text>
+<rect x="305" y="30" width="250" height="100" rx="8" class="hd-box hd-blue"/><text x="430" y="58" text-anchor="middle">Medium refund</text><text x="430" y="82" text-anchor="middle" class="hd-mono">100 to 1000</text><text x="430" y="106" text-anchor="middle" class="hd-small">one manager approves</text>
+<rect x="590" y="30" width="250" height="100" rx="8" class="hd-box hd-red"/><text x="715" y="58" text-anchor="middle">Large refund</text><text x="715" y="82" text-anchor="middle" class="hd-small">over 1000</text><text x="715" y="106" text-anchor="middle" class="hd-small">two people approve</text>
+<path d="M145 130 L145 178" class="hd-line" marker-end="url(#hd-ar)"/><path d="M430 130 L430 178" class="hd-line" marker-end="url(#hd-ar)"/><path d="M715 130 L715 178" class="hd-line" marker-end="url(#hd-ar)"/>
+<rect x="20" y="180" width="820" height="80" rx="8" class="hd-box hd-yellow"/><text x="430" y="210" text-anchor="middle">One approval rule table</text><text x="430" y="236" text-anchor="middle" class="hd-small">every refund records who approved it and when, limits live in one config</text>
+</svg></div><figcaption>All three sizes run through the same rule table, only the number of approvers changes.</figcaption></figure>

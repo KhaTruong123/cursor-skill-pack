@@ -12,10 +12,11 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
   AgentKit changes on top of them ship in the paid kit, so treat those changes as personal use as well.
 - `pm-brainstorm` is a personal skill by KhaTruong123, adapted from the ClaudeKit Engineer brainstorm skill (MIT).
 - `cursor-rules/kelvin-plain.md` is a personal reply-style rule by KhaTruong123. It is not a skill.
-- `html-page-style`, `html-toc-nav`, `excalidraw-diagram` and `doc-review-html` (in `design/`) are personal skills by KhaTruong123, with
+- `html-page-style`, `html-toc-nav`, `excalidraw-diagram`, `hand-diagram` and `doc-review-html` (in `design/`) are personal skills by KhaTruong123, with
   their scripts, HTML snippets and diagram renderer. `cursor-rules/html-pages.md` is a personal rule that points to them.
-- `excalidraw-diagram` embeds the **Patrick Hand** font (Copyright 2010-2012 Patrick Wagesreiter) under the **SIL Open
-  Font License 1.1**. The full licence text ships at `design/excalidraw-diagram/assets/patrick-hand-OFL.txt`. The font
+- `excalidraw-diagram` and `hand-diagram` embed the **Patrick Hand** font (Copyright 2010-2012 Patrick Wagesreiter) under the **SIL Open
+  Font License 1.1**. The full licence text ships at `design/excalidraw-diagram/assets/patrick-hand-OFL.txt` and
+  `design/hand-diagram/assets/patrick-hand-OFL.txt`. The font
   is embedded unchanged (the latin, latin-ext and vietnamese subsets served by Google Fonts) and is not sold on its own.
 - `excalidraw-diagram` writes the open `.excalidraw` JSON format. It contains no Excalidraw code. Excalidraw itself is
   an MIT project (https://github.com/excalidraw/excalidraw).
@@ -26,7 +27,8 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
   tool config. Only Markdown, CSV, SVG, JSON, CSS and LICENSE files remain.
 - The three personal HTML page skills add their own optional scripts, written for this pack:
   `design/html-toc-nav/scripts/inject-toc-nav-into-html.py`, `design/excalidraw-diagram/scripts/excalidraw-tool.py`
-  and `design/excalidraw-diagram/scripts/sync-excalidraw-into-html.py`. Standard library only, no network, no other
+  and `design/excalidraw-diagram/scripts/sync-excalidraw-into-html.py`, `design/hand-diagram/scripts/inject-hand-diagram-kit.py`
+  and `design/hand-diagram/scripts/check-hand-diagram.py`. Standard library only, no network, no other
   programs. MIT, like the skills.
 - One exception: `solution-design/ak-tech-graph/scripts/generate-from-template.py` and its example inputs in
   `fixtures/` were added back unchanged from upstream fireworks-tech-graph (MIT). The script uses only the Python
@@ -68,6 +70,7 @@ This repo is a private, personal copy of skills for use in Cursor. It is not for
 | `design/ak-form-cro` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `design/html-toc-nav` | KhaTruong123 | MIT | MIT | Personal skill |
 | `design/excalidraw-diagram` | KhaTruong123; embedded font by Patrick Wagesreiter | MIT for the skill, scripts and renderer; SIL OFL 1.1 for the Patrick Hand font | MIT; font OFL 1.1 | Personal skill; font from https://fonts.google.com/specimen/Patrick+Hand |
+| `design/hand-diagram` | KhaTruong123; embedded font by Patrick Wagesreiter | MIT for the skill, kit and scripts; SIL OFL 1.1 for the Patrick Hand font | MIT; font OFL 1.1 | Personal skill; font from https://fonts.google.com/specimen/Patrick+Hand |
 | `design/ak-frontend-design` | AgentKit | Proprietary, personal use by the licence holder | frontmatter points to a LICENSE.txt that does not ship | https://agentkit.best |
 | `solution-design/ak-mermaidjs-v11` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |
 | `solution-design/ak-excalidraw` | AgentKit | Proprietary, personal use by the licence holder | none | https://agentkit.best |

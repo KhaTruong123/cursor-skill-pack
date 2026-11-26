@@ -45,7 +45,7 @@ Only the HTML page skills, on macOS (after unzipping into `~/Downloads/cursor-sk
 
 ```bash
 mkdir -p ~/.cursor/skills
-cp -R ~/Downloads/cursor-skill-pack-main/design/html-page-style ~/Downloads/cursor-skill-pack-main/design/html-toc-nav ~/Downloads/cursor-skill-pack-main/design/excalidraw-diagram ~/.cursor/skills/
+cp -R ~/Downloads/cursor-skill-pack-main/design/html-page-style ~/Downloads/cursor-skill-pack-main/design/html-toc-nav ~/Downloads/cursor-skill-pack-main/design/excalidraw-diagram ~/Downloads/cursor-skill-pack-main/design/hand-diagram ~/.cursor/skills/
 ```
 
 To update later, download the ZIP again and replace the folders.
@@ -146,6 +146,34 @@ Always run the script with `-I`, which makes Python ignore installed packages an
 ```
 
 Open `test.svg` in Safari to see the result. In Cursor, keep auto-run of terminal commands off, so you approve each run.
+
+## Hand-drawn diagrams in HTML pages (hand-diagram)
+
+`design/hand-diagram` draws diagrams as plain SVG written straight into the page, from six ready patterns (flow, layers,
+before/after, swimlane, two doors, cases into one rule). Nothing draws them at runtime: no script, no CDN, no Excalidraw.
+The Patrick Hand font is embedded in the kit, so the page looks the same with Wi-Fi off. This is the default for
+diagrams in HTML pages. `excalidraw-diagram` stays for when you want to edit the drawing in Excalidraw.
+
+Two optional scripts, Python 3.8 or newer, standard library only, no network, run with `-I`:
+
+- `scripts/inject-hand-diagram-kit.py page.html` pastes the kit into the page once (running it again refreshes it).
+- `scripts/check-hand-diagram.py page.html` reports text that spills out of a box, overlapping text, missing captions,
+  hex colors and dashes. It measures text with the real widths of the embedded font, so no browser is needed. It
+  prints `clean` when the page is fine.
+
+Without Python the skill still works: the assistant pastes `assets/hand-diagram-kit.html` by hand and checks widths with
+the rule of thumb in `SKILL.md`.
+
+Try it on macOS:
+
+```bash
+cp ~/.cursor/skills/cursor-skill-pack/design/html-page-style/assets/page-template.html ~/Desktop/hd-test.html
+/usr/bin/python3 -I ~/.cursor/skills/cursor-skill-pack/design/hand-diagram/scripts/inject-hand-diagram-kit.py ~/Desktop/hd-test.html
+/usr/bin/python3 -I ~/.cursor/skills/cursor-skill-pack/design/hand-diagram/scripts/check-hand-diagram.py ~/Desktop/hd-test.html
+```
+
+Then in Cursor ask: "Use hand-diagram to add a before/after diagram of the refund flow to ~/Desktop/hd-test.html."
+Open the page in Chrome. The diagram shows in the hand font, and the check prints `clean`.
 
 ## Review pages with comments (doc-review-html)
 

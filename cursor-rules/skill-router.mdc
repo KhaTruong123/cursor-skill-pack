@@ -45,7 +45,8 @@ was cloned, or `~/.cursor/skills/` when the role folders were copied. If a path 
 | An HTML page, report, explainer or one-pager | `html-page-style` | `design/html-page-style/SKILL.md` |
 | A table of contents added to an HTML page | `html-toc-nav` | `design/html-toc-nav/SKILL.md` |
 | A markdown document turned into a review page people comment on, or "đọc comment review" | `doc-review-html` | `design/doc-review-html/SKILL.md` |
-| Any diagram, flow or process drawing (the default for diagrams): hand-drawn, editable in Excalidraw, shown in an HTML page | `excalidraw-diagram` | `design/excalidraw-diagram/SKILL.md` |
+| Any diagram, flow or process drawing (the default for diagrams): hand-drawn SVG inside an HTML page, works offline | `hand-diagram` | `design/hand-diagram/SKILL.md` |
+| A hand-drawn diagram the user wants to open and edit in Excalidraw | `excalidraw-diagram` | `design/excalidraw-diagram/SKILL.md` |
 | A diagram inside Markdown or Confluence (flowchart, sequence, state, ER, Gantt, journey) | `ak-mermaidjs-v11` | `solution-design/ak-mermaidjs-v11/SKILL.md` |
 | An architecture sketch as a `.excalidraw` file, with no HTML page | `ak-excalidraw` | `solution-design/ak-excalidraw/SKILL.md` |
 | A polished SVG technical diagram for a document | `ak-tech-graph` | `solution-design/ak-tech-graph/SKILL.md` |
@@ -64,8 +65,8 @@ was cloned, or `~/.cursor/skills/` when the role folders were copied. If a path 
 When two rows fit, prefer the more specific one:
 
 - A BVT table or test cases: `ak-scenario`, not `ak-plan`.
-- A diagram with no format named: `excalidraw-diagram`. Use `ak-mermaidjs-v11` only when the user asks for Mermaid,
-  Markdown or Confluence.
+- A diagram with no format named: `hand-diagram`. Use `excalidraw-diagram` only when the user wants to edit it in
+  Excalidraw, and `ak-mermaidjs-v11` only when the user asks for Mermaid, Markdown or Confluence.
 - Comparing solutions with sources: `ak-research`. A quick opinion on one design question: `ak-ask`.
 - Status of the user's own open work, or "làm tiếp X": `keodrive-mini`. Status from Markdown plan files of a project: `ak-project-management`.
 - User stories for a new feature: `ak-brainstorm`. Splitting agreed work into phases: `ak-plan`.
